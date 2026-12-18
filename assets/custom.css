@@ -75,6 +75,10 @@
 }
 .hero p { font-size:clamp(1rem, 1.45vw, 1.125rem); line-height:1.45; margin:0 0 .65em; text-wrap:pretty; }
 .hero p:last-child { margin-bottom:0; }
+@media (min-width:44.01em) {
+  .hero { grid-template-columns:minmax(22.5rem, 1fr) minmax(0, 1fr); }
+  .research-focus > span { display:block; }
+}
 .hero a { text-decoration:none; color:#ad461c; }
 .hero a:hover, .hero a:focus-visible { text-decoration:underline; text-underline-offset:.18em; }
 .hero__art { display:block; width:100%; height:auto; margin:0; }
