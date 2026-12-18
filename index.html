@@ -6,10 +6,25 @@
 <link rel="stylesheet" href="assets/main.css"><link rel="stylesheet" href="assets/custom.css">
 <link rel="stylesheet" href="assets/research.css">
 <script src="assets/site.js" defer></script></head><body class="home">
-<a class="skip-link" href="#content">Skip to content</a>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="masthead"><div class="masthead__inner-wrap"><div class="masthead__menu"><nav class="greedy-nav" aria-label="Main navigation">
 <button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-links">&#9776;</button><ul class="visible-links" id="navigation-links"><li class="masthead__menu-item masthead__menu-item--lg"><a href="index.html" aria-current="page">Ziheng Xu</a></li><li class="masthead__menu-item"><a href="research/index.html">Research</a></li><li class="masthead__menu-item"><a href="activities/index.html">Award</a></li></ul></nav></div></div></div>
-<main id="main"><aside class="sidebar sticky" aria-label="Profile"><div itemscope itemtype="https://schema.org/Person">
+<main id="main">
+<header class="hero" aria-labelledby="hero-name">
+  <div class="hero__copy">
+    <h1 id="hero-name" class="visually-hidden">About me</h1>
+    <p>I’m a student at <a href="https://www.scut.edu.cn/en/">South China University of Technology</a> in Guangzhou, where I study <strong>embodied AI</strong>.</p>
+    <p>My research focuses on <strong>dexterous manipulation and whole-body control</strong> for humanoid robots. I’m especially interested in how a robot learns to hand someone an object, from keeping its balance as it reaches out to knowing when to let go.</p>
+    <p>I study these skills in simulation and on real robots.</p>
+    <nav class="hero__links" aria-label="Contact and research">
+      <a href="mailto:ftxzh@mail.scut.edu.cn"><i class="fa fa-envelope" aria-hidden="true"></i>Email</a>
+      <a href="research/index.html"><i class="fa fa-graduation-cap" aria-hidden="true"></i>Research</a>
+      <a href="https://github.com/ZihengXu-Xukespear"><i class="fa fa-github" aria-hidden="true"></i>GitHub</a>
+    </nav>
+  </div>
+  <img class="hero__art" src="assets/robot-flight.webp" alt="A robot in a red scarf launches a paper airplane over the sea at sunrise." width="1751" height="898" fetchpriority="high">
+</header>
+<aside class="sidebar sticky" aria-label="Profile"><div itemscope itemtype="https://schema.org/Person">
 <div class="author__avatar"><img src="assets/ziheng-xu.jpg" alt="Ziheng Xu" width="175" height="175" itemprop="image"></div>
 <div class="author__content">
   <h2 class="author__name" itemprop="name">Ziheng Xu</h2>
@@ -23,14 +38,6 @@
 <article class="page" id="content">
   <div class="page__inner-wrap">
     <div class="page__content home-content">
-      <header class="home-intro">
-        <h1>Welcome to my homepage</h1>
-        <p>I’m Ziheng Xu, a student at <a href="https://www.scut.edu.cn/en/">South China University of Technology</a>. I’m interested in how robots develop physical intuition. When we lift a suitcase of unknown weight, the first gentle tug tells us how much effort to use and whether to shift our stance. I want to understand how a robot can learn to ask questions like that through its actions.</p>
-        <p>One question I keep coming back to is <strong>which experiences are worth collecting?</strong> A successful demonstration shows one way to solve a task. A near miss followed by a recovery can reveal which details mattered. I’m interested in how robotic agents can use world models to anticipate the consequences of an action, then choose a small, informative movement when the prediction is uncertain.</p>
-        <p>I’d like to test that ability by changing something the robot can’t see in advance, such as an object’s weight or the friction in a drawer. Alongside task success, I’d measure how quickly the robot notices the change and how much interaction it needs to adapt.</p>
-        <p>If you’re exploring similar questions or just want to talk about robots, I’d love to <a href="mailto:ftxzh@mail.scut.edu.cn">hear from you</a>.</p>
-      </header>
-
       <section aria-labelledby="experiences">
         <h2 id="experiences">Research Experience</h2>
         <div class="research-experience">
