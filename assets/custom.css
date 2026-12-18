@@ -26,7 +26,6 @@
   display:grid;
   grid-template-columns:minmax(0, 205px) minmax(0, 1fr);
   column-gap:clamp(2rem, 5vw, 4rem);
-  row-gap:2rem;
   align-items:start;
   max-width:72rem;
   margin:1.5rem auto 4rem;
@@ -49,30 +48,30 @@
 .home-content { font-size:1.125rem; line-height:1.55; }
 .home-content a { color:#943c44; text-underline-offset:.15em; }
 .hero {
-  grid-column:1 / -1;
   display:grid;
-  grid-template-columns:minmax(0, 42fr) minmax(0, 58fr);
+  grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);
   align-items:center;
   column-gap:1.2rem;
-  padding-block:0 1.5rem;
-  border-bottom:1px solid #ebe6df;
+  margin-bottom:1.75rem;
   color:#272c2b;
 }
-.hero p { font-size:clamp(1.1rem, 1.55vw, 1.24rem); line-height:1.45; margin:0 0 .65em; text-wrap:pretty; }
+.hero h1 {
+  grid-column:1 / -1;
+  margin:0 0 1.05rem;
+  color:#943c44;
+  font-size:clamp(1.8rem, 3.4vw, 2.5rem);
+  text-align:center;
+  text-wrap:balance;
+}
+.hero p { font-size:clamp(1rem, 1.45vw, 1.125rem); line-height:1.45; margin:0 0 .65em; text-wrap:pretty; }
+.hero p:last-child { margin-bottom:0; }
 .hero a { text-decoration:none; color:#ad461c; }
 .hero a:hover, .hero a:focus-visible { text-decoration:underline; text-underline-offset:.18em; }
-.hero__links { display:flex; flex-wrap:wrap; gap:.4rem 1.45rem; margin-top:1.3rem; }
-.hero__links a { display:inline-flex; align-items:center; gap:.45em; font-weight:bold; font-size:1rem; color:inherit; }
-.hero__links .fa { font-size:1.08em; }
 .hero__art { display:block; width:100%; height:auto; margin:0; }
 .home-content > section:first-child { margin-top:0; }
-@media (max-width:57.8124em) {
-  .hero { margin-bottom:1.8rem; grid-template-columns:1fr 1fr; }
-  .hero__links { column-gap:1rem; }
-}
 @media (max-width:44em) {
-  .hero { grid-template-columns:1fr; gap:1rem; padding-bottom:1rem; }
-  .hero__links { margin-top:1rem; }
+  .hero { grid-template-columns:1fr; gap:1rem; }
+  .hero h1 { margin:0; }
 }
 .home-content > section { margin-top:1.75rem; }
 .home-content h2 { margin:0 0 .75rem; padding-bottom:.32rem; border-color:#e6dfdd; font-size:1.42rem; }
