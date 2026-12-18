@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TempoLAM - Ziheng Xu</title>
+  <meta name="description" content="TempoLAM project page with real-robot and simulated rollouts, method architecture, and benchmark results.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <link rel="stylesheet" href="../../assets/custom.css">
+  <link rel="stylesheet" href="../../assets/research.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="masthead"><div class="masthead__inner-wrap"><div class="masthead__menu"><nav class="greedy-nav" aria-label="Main navigation">
+<button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-links">&#9776;</button><ul class="visible-links" id="navigation-links"><li class="masthead__menu-item masthead__menu-item--lg"><a href="../../index.html">Ziheng Xu</a></li><li class="masthead__menu-item"><a href="../../research/index.html" aria-current="true">Research</a></li><li class="masthead__menu-item"><a href="../../activities/index.html">Award</a></li></ul></nav></div></div></div>
+<main id="content" class="project-page">
+  <header class="project-header">
+    <a class="project-back" href="../index.html">Research</a>
+    <h1>TempoLAM</h1>
+    <p class="project-subtitle">Stable Event Content and Adaptive Temporal Alignment for Long-Horizon Manipulation</p>
+    <p class="project-authors"><a href="../../index.html">Ziheng Xu</a>, Huaidong Zhang</p>
+    <p class="project-meta">South China University of Technology · arXiv preprint, December 2026 (Submitted to CVPR 2027)</p>
+    <div class="project-links">
+      <a href="#robodojo-demo">Watch demo</a>
+      <a href="https://arxiv.org/abs/2612.07906">arXiv</a>
+    </div>
+  </header>
+
+  <div class="project-abstract" id="overview" aria-label="Overview">
+    <p>A robot may need several action chunks to finish one step of a task. TempoLAM keeps that step’s intent stable across chunks and adjusts the next action to the pace observed in recent motion. The two signals condition a pretrained vision-language-action policy.</p>
+  </div>
+
+  <nav class="project-toc" aria-label="On this page">
+    <a href="#robodojo-demo">RoboDojo</a><a href="#method">Method</a><a href="#simulation">RoboCasa365</a><a href="#real-robot">Real robot</a><a href="#results">Results</a>
+  </nav>
+
+  <figure class="project-media project-media--hero" id="robodojo-demo">
+    <video autoplay muted loop playsinline preload="auto" width="640" height="480" poster="../../assets/tempolam/robodojo-classify-objects.png" aria-label="RoboDojo Classify Objects evaluation video">
+      <source src="../../assets/tempolam/robodojo-classify-objects.mp4" type="video/mp4">
+      <a href="../../assets/tempolam/robodojo-classify-objects.mp4">Open the RoboDojo evaluation video</a>
+    </video>
+    <figcaption><strong>RoboDojo · Classify Objects</strong><span>The robot uses both arms to sort objects into three trays, clearing the table in 37 seconds.</span></figcaption>
+  </figure>
+
+  <section id="method" class="project-section">
+    <h2>Method architecture</h2>
+    <figure class="project-media">
+      <a class="project-image" href="../../assets/tempolam/architecture.pdf"><img src="../../assets/tempolam/architecture.webp" width="2880" height="1733" loading="lazy" alt="TempoLAM architecture showing the ECE event code, ATM tempo context, and their residual connections to the frozen action model."></a>
+      <figcaption><strong>TempoLAM data flow</strong><span><a href="../../assets/tempolam/architecture.pdf">Original figure (PDF)</a> · <a href="https://arxiv.org/html/2612.07906v1#S3.F2">Figure in paper</a></span></figcaption>
+    </figure>
+    <dl class="method-parts">
+      <div><dt>Event Content Encoder</dt><dd>Uses observations, the task instruction, and event memory to maintain an active event code. A learned boundary head decides when to update it.</dd></div>
+      <div><dt>Adaptive Temporal Mapper</dt><dd>Uses timestamped visual changes and recent commands to estimate the current execution tempo in the context of the active event.</dd></div>
+      <div><dt>Policy conditioning</dt><dd>Adds the event and tempo signals to the state and action tokens, respectively, before the policy generates the next action chunk.</dd></div>
+    </dl>
+  </section>
+
+  <section id="simulation" class="project-section">
+    <h2>RoboCasa365 simulation</h2>
+    <figure class="project-media" id="robocasa-demo">
+      <video autoplay muted loop playsinline preload="auto" width="768" height="256" poster="../../assets/tempolam/robocasa-load-dishwasher-wrist-center.png" aria-label="RoboCasa365 Load Dishwasher evaluation video, with the wrist camera in the center">
+        <source src="../../assets/tempolam/robocasa-load-dishwasher-wrist-center.mp4" type="video/mp4">
+        <a href="../../assets/tempolam/robocasa-load-dishwasher-wrist-center.mp4">Open the RoboCasa365 evaluation video</a>
+      </video>
+      <figcaption><strong>Load Dishwasher</strong><span>TempoLAM places a cup and bowl in the dishwasher and closes the door. The wrist camera is centered between two external views.</span></figcaption>
+    </figure>
+    <h3>RoboCasa365 comparisons with XR-1</h3>
+    <figure class="project-media">
+      <a class="project-image" href="../../assets/tempolam/robocasa-rollouts.pdf"><img src="../../assets/tempolam/robocasa-rollouts.webp" width="2400" height="998" loading="lazy" alt="Paired XR-1 and TempoLAM rollouts for ScrubCuttingBoard and StackBowlsCabinet, with timestamps and outcome marks."></a>
+      <figcaption><strong>Scrub Cutting Board and Stack Bowls in Cabinet</strong><span>In these examples, XR-1 retries a grasp. TempoLAM grasps the target and completes the remaining steps. <a href="../../assets/tempolam/robocasa-rollouts.pdf">Original figure (PDF)</a> · <a href="https://arxiv.org/html/2612.07906v1#S4.F3">Figure in paper</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section id="real-robot" class="project-section">
+    <h2>Real robot · AgileX Piper</h2>
+    <p>Four frames from each recorded rollout show the task from start to finish, left to right.</p>
+    <div class="rollout-gallery">
+      <figure class="project-media">
+        <a class="project-image" href="../../assets/tempolam/piper-ordered-tray.webp"><img src="../../assets/tempolam/piper-ordered-tray.webp" width="1224" height="260" loading="lazy" alt="The arm moves blocks from the table into the blue tray in sequence."></a>
+        <figcaption><strong>Ordered Tray Stacking</strong></figcaption>
+      </figure>
+      <figure class="project-media">
+        <a class="project-image" href="../../assets/tempolam/piper-plate-clearing.webp"><img src="../../assets/tempolam/piper-plate-clearing.webp" width="1224" height="260" loading="lazy" alt="The arm removes objects from the blue plate and places a replacement on it."></a>
+        <figcaption><strong>Plate Clearing and Replacement</strong></figcaption>
+      </figure>
+      <figure class="project-media">
+        <a class="project-image" href="../../assets/tempolam/piper-block-stacking.webp"><img src="../../assets/tempolam/piper-block-stacking.webp" width="1224" height="260" loading="lazy" alt="The arm arranges four colored blocks into two stacks."></a>
+        <figcaption><strong>Two-Pair Block Stacking</strong></figcaption>
+      </figure>
+    </div>
+    <p class="figure-links"><a href="../../assets/tempolam/piper-rollouts.webp">Full 12-frame sequences</a> · <a href="../../assets/tempolam/piper-rollouts.pdf">Original figure (PDF)</a> · <a href="https://arxiv.org/html/2612.07906v1#S4.F4">Figure in paper</a></p>
+  </section>
+
+  <section id="results" class="project-section">
+    <h2>Selected results</h2>
+    <p>Task success reported in the paper for TempoLAM and its XR-1 baseline.</p>
+    <table class="project-results">
+      <thead><tr><th scope="col">Evaluation</th><th scope="col">XR-1</th><th scope="col">TempoLAM</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="https://arxiv.org/html/2612.07906v1#S4.T2">RoboDojo Long-Horizon</a></th><td>23.67%</td><td><strong>26.75%</strong></td></tr>
+        <tr><th scope="row"><a href="https://arxiv.org/html/2612.07906v1#S4.T1">RoboCasa365 overall</a></th><td>57.4%</td><td><strong>62.3%</strong></td></tr>
+        <tr><th scope="row"><a href="https://arxiv.org/html/2612.07906v1#S4.T3">AgileX Piper overall</a></th><td>38.3%</td><td><strong>55.0%</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="project-note">The real-robot comparison uses fine-tuned XR-1, with 60 trials per method across the three tasks.</p>
+  </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ForeDex - Ziheng Xu</title>
+  <meta name="description" content="ForeDex, a collaborative research project on glove-free dexterous robot teleoperation for unseen operators.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <link rel="stylesheet" href="../../assets/custom.css">
+  <link rel="stylesheet" href="../../assets/research.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="masthead"><div class="masthead__inner-wrap"><div class="masthead__menu"><nav class="greedy-nav" aria-label="Main navigation">
+<button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-links">&#9776;</button><ul class="visible-links" id="navigation-links"><li class="masthead__menu-item masthead__menu-item--lg"><a href="../../index.html">Ziheng Xu</a></li><li class="masthead__menu-item"><a href="../../research/index.html" aria-current="true">Research</a></li><li class="masthead__menu-item"><a href="../../activities/index.html">Award</a></li></ul></nav></div></div></div>
+<main id="content" class="project-page">
+  <header class="project-header">
+    <a class="project-back" href="../index.html">Research</a>
+    <h1>ForeDex</h1>
+    <p class="project-subtitle">Calibration-Free Dexterous Teleoperation from Forearm sEMG for Unseen Operators</p>
+    <p class="project-meta">Collaborative research · July–September 2026</p>
+    <div class="project-links">
+      <a href="#demo">Watch demo</a>
+    </div>
+  </header>
+
+  <div class="project-abstract" id="overview" aria-label="Abstract">
+    <p>Glove-free dexterous teleoperation using an eight-channel forearm sEMG armband and a wrist tracker to control a Linker Hand L20 on a RealMan arm while leaving the operator's fingers completely uninstrumented. A signal encoder initialized with self-supervised PULSE pretraining is jointly trained with a causal Transformer pose decoder on historical paired EMG–Wuji-glove recordings to predict bone directions and reconstruct a wrist-local hand skeleton for fixed geometric retargeting — requiring zero on-site fine-tuning or glove calibration. Achieves 15.21 mm MPJPE<sub>15</sub> on recording holdouts and 20.26 mm on unseen participants, and across 2,200 physical trials over 11 tasks (2 seen and 8 unseen operators) reaches 80.4% / 67.5% precision-pinch and 80.0% / 65.2% power-grasp success.</p>
+  </div>
+
+  <section id="demo" class="project-section">
+    <h2>ForeDex teleoperation demo</h2>
+    <div class="project-demo-grid">
+      <figure class="project-demo project-media">
+        <video autoplay muted loop width="720" height="1280" playsinline preload="auto" poster="../../assets/foredex/video-poster.jpg" aria-label="ForeDex real-robot teleoperation demo">
+          <source src="../../assets/foredex/demo.mp4" type="video/mp4">
+          <a href="../../assets/foredex/demo.mp4">Open the MP4 demo</a>
+        </video>
+        <figcaption><strong>Teleoperation in action</strong><span>The operator moves the wrist and fingers while ForeDex drives the robot arm and hand. <a href="../../assets/foredex/demo.mp4">Open MP4</a></span></figcaption>
+      </figure>
+      <figure class="project-media">
+        <a class="project-image" href="../../assets/foredex/teaser.png"><img src="../../assets/foredex/teaser.png" width="1748" height="864" alt="ForeDex hardware setup, sEMG-to-hand control pipeline, and examples of precision pinches and power grasps."></a>
+        <figcaption><strong>System overview</strong><span>Hardware, processing pipeline, and examples of precision pinches and power grasps. <a href="../../assets/foredex/teaser.png">Full-size image</a></span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="method" class="project-section">
+    <h2>Method architecture</h2>
+    <figure class="project-media">
+      <a class="project-image" href="../../assets/foredex/method.png"><img src="../../assets/foredex/method.png" width="1475" height="731" loading="lazy" alt="Eight-channel sEMG flows through the signal encoder and causal Transformer to wrist-local skeleton reconstruction and fixed L20 retargeting. The lower branch shows self-supervised pretraining."></a>
+      <figcaption><strong>ForeDex data flow</strong><span>PULSE pretraining, causal pose decoding, and fixed geometric retargeting to the L20 hand. <a href="../../assets/foredex/method.png">Full-size image</a></span></figcaption>
+    </figure>
+    <dl class="method-parts">
+      <div><dt>Signal encoder</dt><dd>Self-supervised PULSE pretraining initializes an encoder that tokenizes signal patches, mixes armband channels, and processes the signal history with a causal temporal convolutional network.</dd></div>
+      <div><dt>Causal pose decoder</dt><dd>The encoder and Transformer decoder train jointly on previously collected sEMG paired with Wuji-glove recordings. The decoder predicts bone directions to reconstruct a hand skeleton in wrist coordinates.</dd></div>
+      <div><dt>Fixed retargeting</dt><dd>A geometric mapping converts the reconstructed skeleton into commands for the Linker Hand L20, with no operator-specific calibration at deployment.</dd></div>
+    </dl>
+  </section>
+
+  <section id="grasps" class="project-section">
+    <h2>Real-robot grasping examples</h2>
+    <figure class="project-media project-media--grasp">
+      <a class="project-image" href="../../assets/foredex/demos.png"><img src="../../assets/foredex/demos.png" width="989" height="697" loading="lazy" alt="Six real-robot grasp examples: three precision pinches on the top row and three power grasps on the bottom row."></a>
+      <figcaption><strong>Linker Hand L20</strong><span>Precision pinches in the top row and power grasps in the bottom row. <a href="../../assets/foredex/demos.png">Full-size image</a></span></figcaption>
+    </figure>
+  </section>
+
+  <section id="results" class="project-section">
+    <h2>Evaluation</h2>
+    <dl class="project-metrics" aria-label="Evaluation summary">
+      <div><dt>Held-out recordings</dt><dd>15.21 mm</dd></div>
+      <div><dt>Unseen participants</dt><dd>20.26 mm</dd></div>
+      <div><dt>Real-robot trials</dt><dd>2,200</dd></div>
+    </dl>
+    <p>The first two values report hand-pose error (MPJPE<sub>15</sub>). Real-robot evaluation covered 11 tasks with two seen and eight unseen operators.</p>
+    <table class="project-results">
+      <thead><tr><th scope="col">Grasp type</th><th scope="col">Seen operators</th><th scope="col">Unseen operators</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Precision pinch</th><td>80.4%</td><td><strong>67.5%</strong></td></tr>
+        <tr><th scope="row">Power grasp</th><td>80.0%</td><td><strong>65.2%</strong></td></tr>
+      </tbody>
+    </table>
+    <p class="project-note">Percentages report real-robot task success as listed in the original project entry.</p>
+  </section>
+
+</main>
+</body>
+</html>

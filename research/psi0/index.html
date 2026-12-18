@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WholeDex - Ziheng Xu</title>
+  <meta name="description" content="WholeDex explores how grasp stability, placement accuracy and whole-body balance can guide vision-language-action models for humanoid manipulation.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <link rel="stylesheet" href="../../assets/custom.css">
+  <link rel="stylesheet" href="../../assets/research.css">
+  <link rel="stylesheet" href="../../assets/psi0/project.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="masthead"><div class="masthead__inner-wrap"><div class="masthead__menu"><nav class="greedy-nav" aria-label="Main navigation">
+<button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-links">&#9776;</button><ul class="visible-links" id="navigation-links"><li class="masthead__menu-item masthead__menu-item--lg"><a href="../../index.html">Ziheng Xu</a></li><li class="masthead__menu-item"><a href="../../research/index.html" aria-current="true">Research</a></li><li class="masthead__menu-item"><a href="../../activities/index.html">Award</a></li></ul></nav></div></div></div>
+<main id="content" class="project-page">
+  <header class="project-header">
+    <a class="project-back" href="../index.html">Research</a>
+    <h1>WholeDex</h1>
+    <p class="project-subtitle">Whole-Body Dexterous Manipulation with Vision-Language-Action Models</p>
+    <p class="project-authors"><a href="../../index.html">Ziheng Xu</a></p>
+    <p class="project-meta">South China University of Technology · 2026</p>
+    <div class="project-links">
+      <a href="#demo">Watch demo</a>
+    </div>
+  </header>
+
+  <div class="project-abstract">
+    <p>A humanoid can follow a wrist trajectory closely and still drop the object. WholeDex asks how a vision-language-action model can learn from what happens <em>after</em> the controller executes a command. The project combines a Unitree G1 pick-and-place deployment with a proposed training method that traces predicted grasp and balance errors back to the actions that caused them.</p>
+  </div>
+
+  <section id="demo" class="g1-demo" aria-label="Real-robot demonstration">
+    <video id="rollout" autoplay muted loop playsinline preload="metadata" width="720" height="1280" poster="../../assets/psi0/transfer.jpg" aria-label="Unitree G1 picks up an eggplant and places it in a box">
+      <source src="../../assets/psi0/g1-pick-place.mp4" type="video/mp4">
+      <a href="../../assets/psi0/g1-pick-place.mp4">Open video</a>
+    </video>
+    <div>
+      <h2>Keeping a grasp through a reach</h2>
+      <p class="project-note">Unitree G1 · One continuous trial</p>
+      <p>The G1 closes its right hand around an eggplant, lifts it from the table and carries it over the rim of a box. The wrist turns as the arm extends. The fingers have to keep the object steady through that turn, then open far enough to withdraw cleanly.</p>
+      <p>For the tabletop policy, I pair a 320 × 180 head-camera image with 14 finger angles, 14 arm angles and four torso commands. The model predicts a sequence of 30 actions, each with 36 values. The client checks the joint targets against the measured pose and rejects stale predictions.</p>
+      <p class="project-note">The video shows the deployed controller. The differentiable training design below is under development.</p>
+    </div>
+  </section>
+
+  <section class="project-section" id="simulation">
+    <h2>Simulation in SIMPLE</h2>
+    <p>These four policy rollouts show how the G1 coordinates its hands with changes in stance. The inset in each video shows the robot’s head-camera view.</p>
+    <div class="simple-grid">
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="../../assets/psi0/push-chair.jpg" src="../../assets/psi0/push-chair.mp4" aria-label="Push an office chair"></video>
+        <figcaption>Push an office chair</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="../../assets/psi0/between-tables.jpg" src="../../assets/psi0/between-tables.mp4" aria-label="Carry an object between tables"></video>
+        <figcaption>Carry an object between tables</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="../../assets/psi0/handover.jpg" src="../../assets/psi0/handover.mp4" aria-label="Hand over an object"></video>
+        <figcaption>Hand over an object</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="metadata" width="1280" height="720" poster="../../assets/psi0/bend-pick-place.jpg" src="../../assets/psi0/bend-pick-place.mp4" aria-label="Bend, pick and place"></video>
+        <figcaption>Bend, pick and place</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="project-section" id="method">
+    <h2>WholeDex architecture</h2>
+    <p>The action sequence splits into two synchronized streams. A whole-body tracker follows arm and posture references. A finger controller follows the hand targets. In the proposed training loop, a learned world model predicts how their combined commands change the robot, the object and the contacts between them.</p>
+    <figure class="project-media">
+      <a class="project-image" href="../../assets/psi0/wholedex-architecture.png">
+        <img src="../../assets/psi0/wholedex-architecture.png" width="3200" height="1640" alt="WholeDex training design. A VLA action head supplies body and finger references. A differentiable model rolls both controllers forward. Grasp, transfer and release losses propagate back through the frozen dynamics and controllers to the action head.">
+      </a>
+      <figcaption>The proposed training loop uses predicted contact and balance errors to update the action head. The G1 runs the policy and controllers at inference time. <a href="../../assets/psi0/wholedex-architecture.pdf">View full-size PDF</a></figcaption>
+    </figure>
+  </section>
+
+  <section class="project-section" id="training">
+    <h2>Learning from execution errors</h2>
+    <h3>Fit the dynamics of the hand, body and object</h3>
+    <p>First, collect simulated transitions with variations in object mass, friction, starting pose and command delay. Include failed grasps and recoveries. Given recent states and the applied motor targets, the world model predicts the next joint and base motion, object pose and contact probabilities. Train it on short sequences so it learns how small errors accumulate during a lift.</p>
+    <p>Use synchronized G1 logs to calibrate delay and joint response. Supervise object motion with simulator labels and reliable pose estimates from calibrated recordings. Mask occluded or uncertain measurements. Object and contact labels are training signals, so the deployed policy can still run from images, language and robot state.</p>
+    <p>To choose the rollout length, compare predicted wrist motion, object drift and contact timing with held-out trajectories at increasing horizons. Stop the gradient window before the model loses track of contact. Refresh the model between training rounds with simulator transitions from the updated policy.</p>
+
+    <h3>Give each phase a physical objective</h3>
+    <p>Use annotated contact, lift and release events to sample short windows around transitions. The same movement can have opposite meanings on either side of release. An object moving away from the palm is a failure during transfer and the desired outcome over the box.</p>
+    <dl class="method-parts">
+      <div><dt>Grasp</dt><dd>Match fingertip contact and lift timing. Penalize pushing the object sideways before the hand closes.</dd></div>
+      <div><dt>Transfer</dt><dd>Limit drift of the object relative to the palm. Penalize insufficient clearance as the object crosses the rim.</dd></div>
+      <div><dt>Release</dt><dd>Reward placement inside the box and a clean withdrawal. Turn off the grip constraint once the object is released.</dd></div>
+    </dl>
+
+    <h3>Send the gradient back to the action head</h3>
+    <p>Start each rollout from a recorded state. Unroll the action sampler, both controllers and the world model for a short window, feeding each predicted state back into control. Use smooth penalties for contact and rim clearance so that even a near miss gives the policy a direction for correction. Keep the encoder, controllers and dynamics weights fixed. Gradients pass through the controllers and dynamics to update only the action-head adapters.</p>
+    <p class="g1-objective" aria-label="Total loss equals imitation loss plus weighted phase, balance and smoothness losses"><i>L</i> = <i>L</i><sub>imitation</sub> + λ<sub>1</sub> <i>L</i><sub>phase</sub> + λ<sub>2</sub> <i>L</i><sub>balance</sub> + λ<sub>3</sub> <i>L</i><sub>smoothness</sub></p>
+    <p>Imitation keeps the sequence close to demonstrated motion. The balance term penalizes excessive torso tilt and stance-foot slip, while the smoothness term discourages abrupt changes at chunk boundaries. A predicted slip during the lift can then change an earlier finger target or slow the reach. The gradient comes from the learned dynamics. Hardware measurements provide the data used to check and refine those dynamics.</p>
+
+    <h3>Testing whether the update transfers</h3>
+    <p>Compare three policies on the same held-out objects and starting poses in SIMPLE: imitation alone, imitation with body feedback, and the full hand–object objective. Track successful placements, drops, rim collisions and stance-foot drift. Check the model’s predictions against independent simulator rollouts before testing the selected policy on the G1.</p>
+  </section>
+
+  <section class="project-section" id="timing">
+    <h2>Measuring the delay between predictions</h2>
+    <p>The G1 client schedules 24 steps per chunk at 50 Hz, giving it 480 ms of motion. It requests the next chunk before the current one ends. If the next prediction arrives late, the client holds the last target.</p>
+    <figure class="g1-trace">
+      <figcaption><strong>Target playback over 649 control ticks</strong><br>Live G1 sensor test · Remote A800 inference · Motor commands disabled</figcaption>
+      <div class="g1-bar" role="img" aria-label="528 ticks advanced through the predicted motion. Four intervals held the last target for 1, 46, 38 and 36 ticks.">
+        <span class="advance" style="flex:72"></span>
+        <span class="hold" style="flex:1"></span>
+        <span class="advance" style="flex:96"></span>
+        <span class="hold" style="flex:46"></span>
+        <span class="advance" style="flex:48"></span>
+        <span class="hold" style="flex:38"></span>
+        <span class="advance" style="flex:144"></span>
+        <span class="hold" style="flex:36"></span>
+        <span class="advance" style="flex:168"></span>
+      </div>
+      <div class="g1-axis" aria-hidden="true"><span>0 s</span><span>3.25 s</span><span>6.50 s</span><span>9.75 s</span><span>13 s</span></div>
+      <div class="g1-key"><span>New target · 528 ticks</span><span>Hold · 121 ticks</span></div>
+    </figure>
+    <p>In a separate test with live G1 observations and motor commands disabled, the median round trip across 21 warm requests was <strong>231 ms</strong>. The scheduler maintained a median interval of <strong>20.03 ms</strong>, yet it repeated the last target for 121 of 649 ticks. The longest hold lasted 0.92 seconds.</p>
+    <p>These pauses motivate an explicit delay model. During training, I plan to replay measured hold intervals so that the predicted motion reflects the targets actually available to the controller.</p>
+  </section>
+</main>
+</body>
+</html>

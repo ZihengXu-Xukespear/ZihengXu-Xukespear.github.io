@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generalist Gaming Agent - Ziheng Xu</title>
+  <meta name="description" content="Generalist Gaming Agent by Ziheng Xu. Gameplay videos and a technical walkthrough of visual memory, asynchronous planning and real-time control.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <link rel="stylesheet" href="../../assets/custom.css">
+  <link rel="stylesheet" href="../../assets/research.css">
+  <link rel="stylesheet" href="../../assets/gga/style.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="masthead"><div class="masthead__inner-wrap"><div class="masthead__menu"><nav class="greedy-nav" aria-label="Main navigation">
+<button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-links">&#9776;</button><ul class="visible-links" id="navigation-links"><li class="masthead__menu-item masthead__menu-item--lg"><a href="../../index.html">Ziheng Xu</a></li><li class="masthead__menu-item"><a href="../../research/index.html">Research</a></li><li class="masthead__menu-item"><a href="../../activities/index.html" aria-current="page">Award</a></li></ul></nav></div></div></div>
+<main id="content" class="project-page">
+  <header class="project-header">
+    <a class="project-back" href="../index.html">Award</a>
+    <h1>Generalist Gaming Agent</h1>
+    <p class="project-subtitle">Real-time game control with a visual planner and a fast actor</p>
+    <p class="project-authors"><a href="../../index.html">Ziheng Xu</a> (Xukespear)</p>
+    <p class="project-meta">Kaggle · December 2026 · Competition in progress</p>
+    <div class="project-links">
+      <a href="#demo">Watch demo</a>
+      <a href="https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard">Leaderboard</a>
+    </div>
+  </header>
+
+  <section class="game-reel" id="demo" aria-label="Gameplay recordings">
+    <div class="game-grid">
+      <figure>
+        <video autoplay muted loop playsinline preload="auto" poster="../../assets/gga/asteroid.jpg" aria-label="Asteroid Capitalist gameplay">
+          <source src="../../assets/gga/asteroid.mp4" type="video/mp4">
+          <a href="../../assets/gga/asteroid.mp4">Open Asteroid Capitalist video</a>
+        </video>
+        <figcaption>Asteroid Capitalist</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="auto" poster="../../assets/gga/blarglike.jpg" aria-label="Blarglike gameplay">
+          <source src="../../assets/gga/blarglike.mp4" type="video/mp4">
+          <a href="../../assets/gga/blarglike.mp4">Open Blarglike video</a>
+        </video>
+        <figcaption>Blarglike</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="auto" poster="../../assets/gga/cavebots.jpg" aria-label="Cavebots gameplay">
+          <source src="../../assets/gga/cavebots.mp4" type="video/mp4">
+          <a href="../../assets/gga/cavebots.mp4">Open Cavebots video</a>
+        </video>
+        <figcaption>Cavebots</figcaption>
+      </figure>
+      <figure>
+        <video autoplay muted loop playsinline preload="auto" poster="../../assets/gga/off-line.jpg" aria-label="Off Line gameplay">
+          <source src="../../assets/gga/off-line.mp4" type="video/mp4">
+          <a href="../../assets/gga/off-line.mp4">Open Off Line video</a>
+        </video>
+        <figcaption>Off Line</figcaption>
+      </figure>
+    </div>
+    <div class="reel-caption">
+      <span>Gameplay recordings · 20 frames per second</span>
+    </div>
+  </section>
+
+  <div class="project-abstract" id="overview">
+    <p>The game advances at 20 frames per second and accepts new input every four frames. A model can spend several of those 200 ms intervals deciding what to do. We split the task between a planner that reasons over recent events and an actor that keeps a short program of inputs running while the planner works.</p>
+  </div>
+  <nav class="project-toc" aria-label="On this page">
+    <a href="#method">Architecture</a><a href="#perception">Visual memory</a><a href="#planning">Planning</a><a href="#control">Control</a><a href="#execution">Execution</a>
+  </nav>
+
+  <section class="project-section" id="method">
+    <h2>Generalist agent architecture</h2>
+    <p>The agent starts each unfamiliar game with a short description, a list of legal controls and a stream of screenshots. It has to work out which objects matter, what each input does and when to try a different strategy.</p>
+    <figure class="project-media">
+      <div class="architecture">
+        <div class="diagram-band"><strong>Game observation</strong><span>Current frame · Recent frames · Game brief · Last input receipt</span></div>
+        <div class="downlink" aria-hidden="true"></div>
+        <div class="visual-row">
+          <div><strong>Spatial view</strong><span>Crop the play area and retain its coordinates</span></div>
+          <div><strong>Motion estimate</strong><span>Compare 96 × 54 grayscale frames</span></div>
+          <div><strong>Episode memory</strong><span>Pair recent commands with visible effects</span></div>
+        </div>
+        <div class="downlink" aria-hidden="true"></div>
+        <div class="model-box">
+          <strong class="model-title">Shared vision-language model · Qwen3.8-Flash-Next</strong>
+          <div class="dual-path">
+            <div class="plan-block">
+              <b>Background planner</b>
+              <span>Selected frames, recent actions and prior notes</span>
+              <i>Infer rules and choose a goal</i>
+            </div>
+            <div class="handoff"><b>Plan memory</b><span>Scene · Rules · Goal</span></div>
+            <div class="act-block">
+              <b>Foreground actor</b>
+              <span>Latest frame, accepted notes and four recent inputs</span>
+              <i>Choose the next short action</i>
+            </div>
+          </div>
+        </div>
+        <div class="downlink" aria-hidden="true"></div>
+        <div class="choice">
+          <strong>Who controls the next input?</strong>
+          <div class="visual-row">
+            <div><strong>Live play</strong><span>Actor issues a timed sequence</span></div>
+            <div><strong>Turn taking</strong><span>Planner selects one move and waits for settling</span></div>
+            <div><strong>Visual tracking</strong><span>Short control routine reacts at each decision point</span></div>
+          </div>
+        </div>
+        <div class="downlink" aria-hidden="true"></div>
+        <div class="diagram-band output"><strong>Action compiler</strong><span>Parse commands · Map coordinates · Schedule keyboard and pointer events</span></div>
+        <div class="feedback"><strong>Next observation</strong> Compare the input receipt and visible motion with the expected effect. Feed the result back into episode memory.</div>
+      </div>
+      <figcaption><strong>One model, two decision rates</strong><span>The actor can read the last accepted plan while a new request is in flight. Both roles share an SGLang inference service on a single RTX PRO 6000, using 4-bit weights and 16-bit activations.</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="project-section" id="perception">
+    <h2>Visual memory across time</h2>
+    <p>One screenshot can show a character next to a door. To tell whether a key press opened the door, the agent needs a view from before the press and a record of when the input took effect.</p>
+    <figure class="project-media">
+      <div class="history-figure">
+        <div class="history-axis">
+          <div><b>≈ 8 s ago</b><span>Earlier state</span></div>
+          <div><b>≈ 3 s ago</b><span>Recent transition</span></div>
+          <div><b>Now</b><span>Current state</span></div>
+        </div>
+        <div class="history-detail">
+          <div><strong>Planner context</strong><span>Up to three views, a difference image and the last eight inputs</span></div>
+          <div><strong>Actor context</strong><span>Current view, a short plan and the last four inputs</span></div>
+        </div>
+      </div>
+      <figcaption><strong>How the agent samples its history</strong><span>These are target offsets on the game clock. The planner uses available frames and can reuse earlier views already in its conversation.</span></figcaption>
+    </figure>
+    <h3>Keep coordinates consistent</h3>
+    <p>The agent looks for flat borders around the play area. It applies the current crop to earlier frames as well, so a location in a planner note refers to the same region in the actor’s image. The compiler retains the crop offset to map a predicted point back to the full screen.</p>
+    <h3>Separate motion from the effect of an action</h3>
+    <p>The agent compares a small grayscale view with the previous observation and checks for motion within the latest group of frames. It tracks the pending command separately from the running one, so movement that occurred before an input took effect stays associated with the previous command.</p>
+    <p>For the planner, a difference image keeps the colors of pixels that moved or changed and dims the background. A large scene transition also preserves the frame immediately before it. That extra view can reveal what preceded a restart or a new level.</p>
+  </section>
+
+  <section class="project-section" id="planning">
+    <h2>Asynchronous planning and working memory</h2>
+    <p>The planner runs at the start of a game and periodically thereafter. A large scene transition, persistent inactivity or a repeated action loop can bring the next request forward. Only one planning request is outstanding at a time.</p>
+    <dl class="method-parts">
+      <div><dt>Scene</dt><dd>What is on screen now? The planner records visible objects, menus and any readable score. These observations are tied to the source frame.</dd></div>
+      <div><dt>Learned rules</dt><dd>What did the last few actions reveal? The planner keeps reusable observations, such as which key confirms a selection, in a short journal for this game.</dd></div>
+      <div><dt>Plan</dt><dd>What should happen next? The actor receives a short objective and checks the latest frame before choosing a concrete input.</dd></div>
+    </dl>
+    <h3>Decide whether a delayed plan still applies</h3>
+    <p>Every planning request carries the game identity and source time. The agent discards replies from an earlier game. A large scene transition can also prevent a reply from immediately issuing a move.</p>
+    <p>In our visual verification experiment, we stored the source crop and a grayscale copy of the screen with each request. A precise turn required a matching scene and crop, a source age of at most 30 game seconds, and a visual match around the target. The local check examines a 5 × 5 neighborhood on the grayscale grid, since a single tile can move while most of the board stays still.</p>
+    <aside class="worked-example"><strong>Example · A menu closes during planning</strong><p>The planner has learned that Enter confirms a selection. By the time it returns a click coordinate, the menu has disappeared. The actor can retain the rule about Enter while discarding the old button location.</p></aside>
+  </section>
+
+  <section class="project-section" id="control">
+    <h2>Choosing a control mode</h2>
+    <h3>Continuous play</h3>
+    <p>The actor reads the current image, controls, planner notes and recent input history. It emits a compact command such as a directional hold followed by a jump. When the current sequence still needs time to finish, the agent estimates when a replacement would arrive and can send a native skip to preserve the remaining steps.</p>
+    <h3>Turn-based decisions</h3>
+    <p>For a precise move on a stable board, the planner can take temporary control. The actor stays idle while the move plays. The agent waits for the animation to settle, then asks for the next move using the new board. A timeout returns control to the actor if planning stalls.</p>
+    <h3>Short visual control routines</h3>
+    <p>When a task requires repeated tracking, the planner can supply a bounded routine that runs at each 200 ms decision point. It uses a reduced view with a 256-pixel long side, tracks groups of similarly colored pixels across frames and issues commands from their relative positions. This avoids a model call for every small correction.</p>
+    <p>The controller hands back control when the scene switches, the game refuses an input or the view stays still for eight consecutive checks. A routine also expires after 75 game seconds unless the planner renews it.</p>
+  </section>
+
+  <section class="project-section" id="execution">
+    <h2>From commands to game events</h2>
+    <p>The action compiler parses key names, durations, pointer positions and scroll distances. It maps normalized coordinates to the game viewport and uses the available input tools to schedule the resulting events.</p>
+    <figure class="project-media">
+      <div class="event-example">
+        <div class="command-line"><strong>Actor output</strong><code>click 100 100; scroll 500 500 300; tap Enter</code></div>
+        <div class="event-row">
+          <div><b>Click</b><span>At (64, 48)</span></div>
+          <div><b>Scroll</b><span>At (320, 240) by 300</span></div>
+          <div><b>Press Enter</b><span>Confirm the selection</span></div>
+        </div>
+      </div>
+      <figcaption><strong>Input trace on a 640 × 480 viewport</strong><span>Our browser test recorded the click, wheel event and Enter key in order. Each command retains its place even when the game exposes scrolling as a separate tool.</span></figcaption>
+    </figure>
+    <h3>Verify execution and recover from loops</h3>
+    <p>An input receipt tells the agent whether the game accepted a command. The next frames show whether anything moved. The controller remembers commands with no visible effect under a coarse screen fingerprint. Four identical commands with very little visual response trigger a loop warning for the planner.</p>
+    <p>We tested numeric keys, mixed mouse and keyboard events, and the difference between a skip and an explicit release. For example, <code>hold 2 300</code> means holding the number key 2 for 300 ms. A skip lets an existing input continue, while an empty key state can release it.</p>
+  </section>
+
+  <footer class="implementation-note">
+    <p>Our work covers dual-rate control, visual checks on planner advice and browser-level input verification. The architecture also draws on <a href="https://www.kaggle.com/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190">ozertuu’s v21 implementation</a>. Our reproduction scored 0.410, in the silver medal range on the December 2026 public leaderboard.</p>
+  </footer>
+</main>
+</body>
+</html>

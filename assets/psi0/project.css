@@ -1,0 +1,65 @@
+.g1-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  max-width: 48rem;
+  margin: 2rem auto;
+}
+.g1-demo video {
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.g1-demo h2 { margin: 0; font-size: 1.55rem; color: #182b3a; }
+.g1-demo p { margin: .7rem 0 0; line-height: 1.5; }
+.g1-demo .project-note { margin-top: .4rem; }
+.project-page .project-section > p { max-width: 78ch; line-height: 1.55; }
+.project-page .project-section > .g1-objective {
+  max-width: none;
+  padding: .8rem .4rem;
+  border-block: 1px solid #c8dfdc;
+  color: #155853;
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  text-align: center;
+  line-height: 1.9;
+}
+.project-page .method-parts { margin-bottom: 1.4rem; }
+.project-page .method-parts dt { color: #155853; }
+.project-page .g1-trace {
+  display: block;
+  margin: 1.4rem 0;
+  padding: 1.2rem;
+  background: var(--project-wash);
+  border: 1px solid var(--project-border);
+  border-radius: 7px;
+}
+.g1-trace strong { display: block; color: #183e5b; font-size: 1.14rem; }
+.g1-trace figcaption { display: block; margin: 0; font-size: .96rem; color: #42515c; }
+.g1-trace figcaption br { display: none; }
+.g1-bar { display: flex; height: 2rem; margin: 1rem 0 .25rem; }
+.g1-axis, .g1-key { display: flex; justify-content: space-between; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.g1-key { justify-content: center; flex-wrap: wrap; gap: .35rem 1.4rem; margin-top: .75rem; }
+.g1-key span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; margin-right: .35rem; }
+.advance, .g1-key span:first-child::before { background: #247b74; }
+.hold, .g1-key span:last-child::before { background: #cd843a; }
+@media (max-width: 720px) {
+  .g1-demo { grid-template-columns: 1fr; }
+  .g1-demo video { width: min(100%, 32vh, 315px); justify-self: center; }
+  .project-page .g1-trace { padding: .8rem; }
+  .g1-axis { font-size: .8rem; }
+}
+.simple-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem .9rem;
+}
+.simple-grid figure { display: block; min-width: 0; margin: 0; }
+.simple-grid video { display: block; width: 100%; height: auto; margin: 0; border-radius: 6px; }
+.simple-grid figcaption { display: block; margin: .35rem 0 0; color: #263f54; font-size: 1rem; text-align: center; }
+@media (max-width: 600px) {
+  .simple-grid { gap: .75rem .45rem; }
+  .simple-grid figcaption { font-size: .88rem; line-height: 1.2; }
+}
