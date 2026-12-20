@@ -73,12 +73,10 @@
   text-align:center;
   text-wrap:balance;
 }
-.hero p { font-size:clamp(1rem, 1.45vw, 1.125rem); line-height:1.45; margin:0 0 .65em; text-wrap:pretty; }
+.hero p { font-size:clamp(1rem, 1.45vw, 1.125rem); line-height:1.45; margin:0 0 .65em; }
 .hero p:last-child { margin-bottom:0; }
 @media (min-width:44.01em) {
-  .hero { grid-template-columns:minmax(21.5rem, 48fr) minmax(0, 52fr); }
-  .hero__copy p { max-width:22.5em; text-wrap:wrap; }
-  .hero__copy strong { white-space:nowrap; }
+  .hero { grid-template-columns:minmax(21.5rem, 1fr) minmax(0, 1fr); }
 }
 .hero a { text-decoration:none; color:#ad461c; }
 .hero a:hover, .hero a:focus-visible { text-decoration:underline; text-underline-offset:.18em; }
