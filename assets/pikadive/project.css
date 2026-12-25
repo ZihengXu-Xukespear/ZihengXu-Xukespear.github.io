@@ -1,0 +1,47 @@
+.pikadive .pika-watch{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(15em,1fr);align-items:start;gap:1.25rem;margin:1.1rem 0 .9rem}
+.pikadive .pika-stage{min-width:0}
+.pikadive .pika-video{display:block;margin:0;width:100%;aspect-ratio:32/27;background:#101624;border-radius:8px}
+.pika-playlist{display:grid;gap:.6rem;align-content:start}
+.pika-playlist button,.pika-audio button{background:#fff;font:inherit;cursor:pointer;color:#243a4d;margin:0;border:1px solid #d8e2e8;border-radius:6px;box-shadow:none}
+.pika-playlist button{display:block;width:100%;text-align:left;font-size:.89rem;line-height:1.45;padding:.82rem .96rem}
+.pika-playlist button:hover,.pika-audio button:hover{background:#f2f7fa}
+.pika-playlist button[aria-pressed=true]{border-color:#497ba1;background:#f3f8fc;box-shadow:inset 3px 0 0 #376d99}
+.pika-playlist button span{display:block;font-size:.78rem;color:#426684;letter-spacing:.018em}
+.pika-playlist strong{display:block;color:#142b3e;font-size:1.08rem;margin:.17rem 0 .27rem}
+.pika-audio{display:flex;align-items:center;gap:.42rem;flex-wrap:wrap;color:#52616e;padding-top:.7rem;font-size:.82rem}
+.pika-audio button{padding:.2rem .62rem;line-height:1.45}
+.pika-audio button[aria-pressed=true]{background:#2f5e80;color:#fff;border-color:#2f5e80}
+.pika-audio a{margin-left:auto}
+.pikadive .pika-prose{max-width:72ch;margin:auto}
+.pikadive .pika-prose p,.pikadive .project-section>p{line-height:1.65;margin-bottom:1rem}
+.pikadive .project-section>p{max-width:none}
+.pikadive .pika-caption{color:#51616e;font-size:.9rem}
+.pikadive .pika-table{max-width:100%;overflow:auto;margin:1.5rem 0 .72rem}
+.pikadive table{display:table;min-width:660px;width:100%;margin:0;border-collapse:collapse;border-top:2px solid #203140;border-bottom:2px solid #203140;font-variant-numeric:tabular-nums;font-size:.92rem;background:transparent}
+.pikadive table caption{text-align:left;color:#162b3e;font-weight:600;margin-bottom:.62rem;font-size:1rem;caption-side:top}
+.pikadive table tr,.pikadive table tr:nth-child(even){background:transparent;border:0}
+.pikadive table th,.pikadive table td{background:transparent;border:none;padding:.53rem .67rem;text-align:left;white-space:normal;vertical-align:middle}
+.pikadive table thead{border:0;border-bottom:1px solid #52616e}
+.pikadive table tbody{border:0}
+.pikadive table tbody th{font-weight:400}
+.pikadive table :is(th,td):last-child,.pikadive table[aria-label] td:last-of-type{text-align:right}
+.pikadive .pika-own :is(td,th){font-weight:700;color:#173a56}
+.pikadive .pika-credit{font-size:.95rem}
+.pikadive .project-section[id]{scroll-margin-top:1rem}
+@media(max-width:850px){.pikadive .pika-watch{grid-template-columns:1fr}.pika-playlist{grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}.pika-playlist button{padding:.63rem;font-size:.82rem}.pika-playlist strong{font-size:.92rem}.pikadive table caption{max-width:80vw}}
+@media(max-width:595px){.pika-playlist{grid-template-columns:1fr}.pika-playlist button{padding:.7rem .8rem;font-size:.92rem}.pika-playlist strong{font-size:1rem}.pika-audio{font-size:.78rem}.pikadive .project-header h1{font-size:2.4rem}.pikadive .pika-table{font-size:.82rem}.pikadive .project-section>p{line-height:1.55}.pika-audio a{margin-left:0}}
+
+.pikadive .pika-video{border-radius:8px 8px 0 0;cursor:pointer}
+.pika-transport:not([hidden]){display:flex;align-items:center;padding:.38rem .65rem .53rem;gap:.58rem;background:#101624;color:#fff;border-radius:0 0 8px 8px;font-variant-numeric:tabular-nums;font-size:.78rem}
+.pika-transport button{font:inherit;border:0;padding:.25rem 0;border-radius:4px;cursor:pointer;color:white;background:transparent;margin:0;white-space:nowrap}
+.pika-transport button:hover{color:#ffdc63}
+.pika-transport input[type=range]{appearance:auto;accent-color:#ffdc63;min-width:0;cursor:pointer;margin:0;box-shadow:none;border:0;padding:0;height:1.3rem;background:none}
+#clock{white-space:nowrap}
+#toggle{min-width:3em;color:#ffdc63;font-weight:700}
+#seek{flex:1;width:8rem}
+#volume{width:3.8rem}
+.pika-stage:fullscreen{background:#101624;display:flex;flex-flow:column;justify-content:center}
+.pika-stage:fullscreen video{width:100%;height:0;object-fit:contain;flex:1}
+.pika-stage:fullscreen .pika-audio{padding:.4rem .8rem;color:#ddd}
+.pika-stage:fullscreen .pika-audio a{color:#fff}
+@media(max-width:600px){.pika-transport:not([hidden]){gap:.38rem;padding:.43rem;font-size:.77rem}#volume{display:none}}

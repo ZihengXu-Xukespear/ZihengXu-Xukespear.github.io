@@ -1,0 +1,14 @@
+task,score_out_of_1000,round_scores,status
+A1,53,53 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0,measured
+A2,127,227 / 200 / 123 / 46 / 39,measured
+B1,62,0 / 311 / 0 / 0 / 0,measured
+B2,,,not evaluated
+B3,20,0 / 100 / 0 / 0 / 0,measured
+C1,122,20 / 440 / 33 / 46 / 72,measured
+C2,77,385 / 0 / 0 / 0 / 0,measured
+D1,316,417 / 286 / 367 / 195 / 315,measured
+D2,17,0 / 15 / 68 / 0 / 0,measured
+E1,,,not evaluated
+E2,202,407 / 299 / 303 / 0 / 0,measured
+E3,101,40 / 103 / 180 / 109 / 75,measured
+E4,0,0 / 0 / 0 / 0 / 0,measured

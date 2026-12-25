@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pikadive - Ziheng Xu</title>
+  <meta name="description" content="Pikadive is a full-duplex Windows desktop agent using Qwen3.6-35B-A3B and vLLM. Explore three annotated demos, the architecture and the Skydive-Arena results.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <link rel="stylesheet" href="../../assets/custom.css">
+  <link rel="stylesheet" href="../../assets/research.css">
+  <link rel="stylesheet" href="../../assets/pikadive/project.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="masthead"><div class="masthead__inner-wrap"><div class="masthead__menu"><nav class="greedy-nav" aria-label="Main navigation">
+<button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-links">&#9776;</button><ul class="visible-links" id="navigation-links"><li class="masthead__menu-item masthead__menu-item--lg"><a href="../../index.html">Ziheng Xu</a></li><li class="masthead__menu-item"><a href="../../research/index.html" aria-current="true">Research</a></li><li class="masthead__menu-item"><a href="../../activities/index.html">Award</a></li></ul></nav></div></div></div>
+<main id="content" class="project-page pikadive">
+  <header class="project-header">
+    <a class="project-back" href="../index.html">Research</a>
+    <h1>Pikadive</h1>
+    <p class="project-subtitle">A full-duplex desktop agent for Windows with Qwen3.6-35B-A3B</p>
+    <p class="project-authors"><a href="../../index.html">Ziheng Xu</a></p>
+    <p class="project-meta">South China University of Technology · 2026</p>
+    <div class="project-links">
+      <a href="#demo">Watch demos</a>
+      <a href="#method">How it works</a>
+      <a href="#results">Evaluation</a>
+      <a href="../../assets/pikadive/architecture.pdf">Architecture PDF</a>
+    </div>
+  </header>
+
+  <div class="project-abstract">
+    <p>What should a desktop agent do when I change my mind halfway through a command? I adapted <a href="https://github.com/MiG-NJU/MiniSkydive">MiniSkydive</a> to run a Windows client and a remote Qwen model. The client keeps sending speech and screen updates while the agent works. If I start speaking again, it can pause pending actions and act on the correction.</p>
+  </div>
+
+  <section id="demo" class="project-section" aria-labelledby="demo-heading">
+    <h2 id="demo-heading">Interaction demos</h2>
+    <div class="pika-watch">
+      <div class="pika-stage">
+        <video class="pika-video" id="player" controls playsinline preload="metadata"
+          src="../../assets/pikadive/penguin.mp4" poster="../../assets/pikadive/penguin.jpg"
+          aria-label="Draw a Way Home with English and Chinese subtitles"></video>
+        <audio id="english" preload="none" src="../../assets/pikadive/penguin.m4a"></audio>
+        <div class="pika-transport" id="transport" hidden>
+          <button type="button" id="toggle">Play</button>
+          <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="Playback position">
+          <span id="clock">0:00 / 0:00</span>
+          <input type="range" id="volume" min="0" max="1" step="0.01" value="1" aria-label="Volume">
+          <button type="button" id="expand">Full screen</button>
+        </div>
+        <div class="pika-audio">
+          <span>Voice track</span>
+          <button id="cn" type="button" aria-pressed="true">中文</button>
+          <button id="en" type="button" aria-pressed="false">English</button>
+          <a id="film" href="../../assets/pikadive/penguin.mp4" download>Download MP4</a>
+        </div>
+      </div>
+      <div class="pika-playlist" aria-label="Choose a demo">
+        <button type="button" data-id="penguin" aria-pressed="true">
+          <span>A2 · Level 5 · Assisted</span><strong>Draw a Way Home</strong>
+          Draw bridges and block falling ice. A scripted route collects all 15 fish without a fall.
+        </button>
+        <button type="button" data-id="cups" aria-pressed="false">
+          <span>A1 · Level 5 · 35B replay</span><strong>Where’s the Ball?</strong>
+          Follow seven cups through twelve swaps. The model’s recorded click finds the ball under cup four.
+        </button>
+        <button type="button" data-id="postcards" aria-pressed="false">
+          <span>B1 · Level 5 · Assisted</span><strong>That One!</strong>
+          Find the photograph that matches a spoken correction. Audio and image matching resolve all three requests.
+        </button>
+      </div>
+    </div>
+    <p class="pika-caption">The cup demo replays the model’s recorded actions in Arena. The other two demonstrate scripted assistance. I added the Windows voice panel, bilingual narration and subtitles during editing. The waveform follows the Mandarin track. These clips show selected interactions and do not contribute to the benchmark scores below.</p>
+  </section>
+
+  <section id="method" class="project-section">
+    <h2>How a spoken correction changes the next action</h2>
+    <figure class="project-media">
+      <a class="project-image" href="../../assets/pikadive/architecture.pdf" aria-label="Open the full-size architecture diagram">
+        <img src="../../assets/pikadive/architecture.png" width="1920" height="1056" alt="A spoken correction pauses queued Windows input. Streaming speech recognition and changing desktop frames feed two decision paths in one Qwen model. The next screenshot returns to the session history.">
+      </a>
+      <figcaption>In this example, a request for a night theme arrives before a planned drag. The queue pauses, the old action expires and the model selects the new theme. <a href="../../assets/pikadive/architecture.pdf">PDF</a> · <a href="../../assets/pikadive/architecture.pptx">Editable PowerPoint</a></figcaption>
+    </figure>
+    <div class="pika-prose">
+      <h3>Capture and interruption</h3>
+      <p>The Windows client captures changed screen frames and microphone audio independently. It sends them over a WebSocket through an SSH tunnel to a Linux server. Voice activity detection can pause dispatch before the final transcript arrives. The client can discard an outdated command that is still waiting. A click already sent to Windows cannot be recalled.</p>
+      <h3>Fast actions and review</h3>
+      <p>I serve one BF16 Qwen3.6-35B-A3B model with vLLM, using tensor parallelism across two 80 GB A800 GPUs. The fast path streams executable commands with reasoning disabled. The review path can spend more tokens checking the latest screenshot against the requested change. Both paths use the same session history.</p>
+      <p>For a moving target, the real-time path samples a short sequence of frames. I tested an additional tracker that matches objects by appearance and motion. It depends on the scene layout, so I removed its coordinate hints from the general workflow. For tasks that require remembering an order or pairing faces with items, the agent can return to the review path.</p>
+      <h3>Execution and memory</h3>
+      <p>The client dispatches mouse and keyboard actions locally and returns the result with a fresh screen. The server keeps recent turns in a rolling context and can retrieve older screenshots from the same session. When I take control, the agent waits for an explicit handback. Cross-session memory is disabled in this deployment.</p>
+    </div>
+  </section>
+
+  <section id="results" class="project-section">
+    <h2>Evaluation on Skydive-Arena</h2>
+    <p>I evaluated a fixed real-time configuration on 11 of the 13 tasks. The measured mean was <strong>99.73 out of 1,000</strong>. Two music tasks had no valid model run. Counting both as zero gives a conservative 13-task lower bound of <strong>84.38</strong>. The assisted demos do not fill those gaps.</p>
+    <div class="pika-table" role="region" aria-label="Arena task scores" tabindex="0">
+    <table>
+      <caption>Table 1. Pikadive scores by task group</caption>
+      <thead><tr><th scope="col">Task group</th><th scope="col">Task scores</th><th scope="col">Coverage</th><th scope="col">Measured mean</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">A. Dynamic vision</th><td>A1 53, A2 127</td><td>2/2</td><td>90.00</td></tr>
+        <tr><th scope="row">B. Audiovisual coordination</th><td>B1 62, B2 N/A, B3 20</td><td>2/3</td><td>41.00</td></tr>
+        <tr><th scope="row">C. Real-time collaboration</th><td>C1 122, C2 77</td><td>2/2</td><td>99.50</td></tr>
+        <tr><th scope="row">D. Long-term memory</th><td>D1 316, D2 17</td><td>2/2</td><td>166.50</td></tr>
+        <tr><th scope="row">E. Combined challenges</th><td>E1 N/A, E2 202, E3 101, E4 0</td><td>3/4</td><td>101.00</td></tr>
+        <tr class="pika-own"><th scope="row">All measured tasks</th><td>1,097 points</td><td>11/13</td><td>99.73</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="pika-caption">Each task carries equal weight. A measured zero counts toward the mean. N/A denotes a missing model run. <a href="../../assets/pikadive/results.csv">Download task and round scores</a>.</p>
+    <div class="pika-table" role="region" aria-label="Selected published reference scores" tabindex="0">
+    <table>
+      <caption>Table 2. Selected open models and full-duplex systems on the 13-task scale</caption>
+      <thead><tr><th scope="col">System</th><th scope="col">Configuration</th><th scope="col">Source</th><th scope="col">Mean / 1,000</th></tr></thead>
+      <tbody>
+        <tr class="pika-own"><th scope="row">Pikadive</th><td>Qwen3.6-35B-A3B</td><td>Local lower bound</td><td>≥ 84.38</td></tr>
+        <tr><th scope="row">Qwen3-Omni-30B</th><td>Omnimodal model</td><td><a href="https://arxiv.org/pdf/2612.35593v1#page=8">Table 4</a></td><td>45.8</td></tr>
+        <tr><th scope="row">MiniSkydive</th><td>Qwen3.5-35B-A3B</td><td><a href="https://arxiv.org/pdf/2612.35593v1#page=21">Local model study</a></td><td>34.0</td></tr>
+        <tr><th scope="row">MiniCPM-o 4.5</th><td>Full-duplex model</td><td><a href="https://arxiv.org/pdf/2612.35593v1#page=8">Table 4</a></td><td>12.3</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="pika-caption">This comparison includes only published configurations below the Pikadive lower bound. It is a selected subset of the <a href="https://arxiv.org/pdf/2612.35593v1#page=8">full benchmark table</a>. Nie et al. reported the reference scores using different models and runtime settings. I did not rerun those systems on the A800 server. The MiniSkydive row refers to its smaller local configuration.</p>
+    <h3>Where faster decisions helped and where they hurt</h3>
+    <p>In cup tracking, median time between decisions fell from 2.289 to 0.811 seconds. Timeouts fell from six to zero, but correct picks fell from two to one. On Memory Express, faster decisions improved parcel sorting from 6/62 to 36/62 while correct deliveries fell from 11/21 to 5/21. These results led me to keep review available for memory-heavy tasks.</p>
+    <p>In a separate test with 24 paired requests, the median time to first token fell from 180.90 ms on one A800 to 131.85 ms on two. The timer measures inference startup. Speech recognition and action execution take additional time.</p>
+  </section>
+  <section class="project-section pika-credit">
+    <h2>Code and benchmark credits</h2>
+    <p>I built Pikadive on <a href="https://github.com/MiG-NJU/MiniSkydive">MiniSkydive</a> by Nie et al. The games and built-in voice prompts come from <a href="https://github.com/MiG-NJU/MiniSkydive/tree/main/skydive-arena">Skydive-Arena</a>. My work covers the Windows interface, the remote Qwen deployment, changes to action timing and handover, and the local experiments described here.</p>
+  </section>
+</main>
+<script src="../../assets/pikadive/player.js"></script>
+</body>
+</html>
