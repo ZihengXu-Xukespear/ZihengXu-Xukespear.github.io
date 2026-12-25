@@ -57,5 +57,60 @@
   movie.addEventListener('timeupdate', update);
   movie.addEventListener('loadedmetadata', update);
   show(links.find(link => link.hasAttribute('aria-current')));
+  // Keep playback controls below the burned-in speech captions, even when paused.
+  const theater = root.querySelector('.theater');
+  const bar = theater.querySelector('.transport');
+  const toggle = bar.querySelector('.toggle');
+  const sound = bar.querySelector('.sound');
+  const seek = bar.querySelector('input');
+  const expand = bar.querySelector('.expand');
+  function clock(n) {
+    return Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0');
+  }
+  function sync() {
+    const ready = Number.isFinite(movie.duration) && movie.duration > 0;
+    seek.disabled = !ready;
+    seek.max = ready ? movie.duration : 1;
+    seek.value = movie.currentTime;
+    const current = clock(movie.currentTime);
+    const total = ready ? clock(movie.duration) : '–:––';
+    seek.setAttribute('aria-valuetext', current + ' of ' + total);
+    bar.querySelector('.elapsed').textContent = current;
+    bar.querySelector('.duration').textContent = total;
+    toggle.textContent = movie.paused ? (movie.ended ? 'Replay' : 'Play') : 'Pause';
+    sound.textContent = movie.muted ? 'Unmute' : 'Mute';
+  }
+  function togglePlayback() {
+    if (movie.paused) play();
+    else movie.pause();
+  }
+  movie.addEventListener('click', togglePlayback);
+  toggle.addEventListener('click', togglePlayback);
+  sound.addEventListener('click', () => { movie.muted = !movie.muted; });
+  seek.addEventListener('input', () => { movie.currentTime = Number(seek.value); });
+  for (const event of ['timeupdate', 'play', 'pause', 'ended', 'durationchange', 'volumechange', 'emptied']) {
+    movie.addEventListener(event, sync);
+  }
+  function nativeFullscreen() {
+    if (movie.webkitEnterFullscreen) movie.webkitEnterFullscreen();
+    else if (movie.requestFullscreen) movie.requestFullscreen().catch(() => { expand.hidden = true; });
+    else expand.hidden = true;
+  }
+  expand.hidden = !(theater.requestFullscreen || movie.webkitEnterFullscreen);
+  expand.addEventListener('click', () => {
+    if (document.fullscreenElement === theater) document.exitFullscreen().catch(() => {});
+    else if (theater.requestFullscreen) theater.requestFullscreen().catch(nativeFullscreen);
+    else nativeFullscreen();
+  });
+  document.addEventListener('fullscreenchange', () => {
+    expand.textContent = document.fullscreenElement === theater ? 'Exit' : 'Full screen';
+  });
+  movie.addEventListener('error', () => {
+    movie.controls = true;
+    bar.hidden = true;
+  });
+  sync();
+  movie.controls = false;
+  bar.hidden = false;
   root.querySelector('.events').hidden = false;
 })();

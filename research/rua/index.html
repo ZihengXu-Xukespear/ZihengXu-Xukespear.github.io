@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="../../assets/main.css">
   <link rel="stylesheet" href="../../assets/custom.css">
   <link rel="stylesheet" href="../../assets/research.css">
-  <link rel="stylesheet" href="../../assets/rua/project.css">
+  <link rel="stylesheet" href="../../assets/rua/project.css?v=2">
   <script src="../../assets/site.js" defer></script>
 </head>
 <body>
@@ -42,10 +42,20 @@
       <a href="../../assets/rua/04.mp4" data-times="8.70,13.14,13.76,37.22" data-name="Turn one lift into a three-move swap" data-speech="“Now swap the red and white blocks. Use green as a buffer.”" data-outcome="The red block moves to green, freeing yellow for the white block. PiPER picks up red again and puts it on blue. The largest placement error across the three moves is 3.50 mm."><img src="../../assets/rua/04-thumb.jpg" width="416" height="236" alt=""><span>04</span>Swap</a>
       <a href="../../assets/rua/05.mp4" data-times="10.08,14.86,15.48,22.64" data-name="Change the destination and add a button press" data-speech="“Use the yellow pad instead. Then, press the green button.”" data-outcome="After putting the red block on yellow, PiPER presses a spring-loaded button. The plunger reaches 9.28 mm from its zero position and returns to 0.52 mm after release."><img src="../../assets/rua/05-thumb.jpg" width="416" height="236" alt=""><span>05</span>Press</a>
     </nav>
-    <video class="player" controls playsinline preload="metadata" poster="../../assets/rua/03.jpg" width="1600" height="900" src="../../assets/rua/03.mp4" aria-label="PiPER changes course and stacks the red block on the white block in simulation">
-      <track kind="captions" label="English speech" srclang="en" src="../../assets/rua/03.vtt">
-      <a href="../../assets/rua/03.mp4">Watch the stacking trial</a>
-    </video>
+    <div class="theater">
+      <video class="player" controls playsinline preload="metadata" poster="../../assets/rua/03.jpg" width="1600" height="900" src="../../assets/rua/03.mp4" aria-label="PiPER changes course and stacks the red block on the white block in simulation">
+        <track kind="captions" label="English speech" srclang="en" src="../../assets/rua/03.vtt">
+        <a href="../../assets/rua/03.mp4">Watch the stacking trial</a>
+      </video>
+      <div class="transport" role="group" aria-label="Video playback" hidden>
+        <button type="button" class="toggle">Play</button>
+        <span class="elapsed" aria-hidden="true">0:00</span>
+        <input type="range" step="0.02" min="0" max="20.04" value="0" aria-label="Video position">
+        <span class="duration" aria-hidden="true">0:20</span>
+        <button type="button" class="sound">Mute</button>
+        <button type="button" class="expand">Full screen</button>
+      </div>
+    </div>
     <div class="events" role="group" aria-label="Jump to an event in this trial" hidden>
       <button type="button"><time></time>Speech detected</button>
       <button type="button"><time></time>Final transcript</button>
@@ -135,6 +145,6 @@
     <p class="small">The hardware interface currently runs in observation mode with motor commands disabled. Camera synchronization, calibration and physical grasping still require on-robot validation.</p>
   </section>
 </main>
-<script src="../../assets/rua/player.js" defer></script>
+<script src="../../assets/rua/player.js?v=2" defer></script>
 </body>
 </html>
