@@ -1,0 +1,48 @@
+{
+  "scope": "Static single-goal low-level controller, not a duplex score",
+  "all": {
+    "scenes": 6,
+    "adapted": {
+      "successes": 4,
+      "mean_target_distance_mm": 42.645611963092904,
+      "mean_first_success_s_successes_only": 9.915999999999944,
+      "unexpected_contact_native_ticks": 0
+    },
+    "official": {
+      "successes": 4,
+      "mean_target_distance_mm": 43.69422899798436,
+      "mean_first_success_s_successes_only": 15.076999999997083,
+      "unexpected_contact_native_ticks": 0
+    }
+  },
+  "nominal": {
+    "scenes": 4,
+    "adapted": {
+      "successes": 4,
+      "mean_target_distance_mm": 2.8259016260510155,
+      "mean_first_success_s_successes_only": 9.915999999999944,
+      "unexpected_contact_native_ticks": 0
+    },
+    "official": {
+      "successes": 4,
+      "mean_target_distance_mm": 4.57696268973819,
+      "mean_first_success_s_successes_only": 15.076999999997083,
+      "unexpected_contact_native_ticks": 0
+    }
+  },
+  "low_friction": {
+    "scenes": 2,
+    "adapted": {
+      "successes": 0,
+      "mean_target_distance_mm": 122.28503263717668,
+      "mean_first_success_s_successes_only": null,
+      "unexpected_contact_native_ticks": 0
+    },
+    "official": {
+      "successes": 0,
+      "mean_target_distance_mm": 121.92876161447671,
+      "mean_first_success_s_successes_only": null,
+      "unexpected_contact_native_ticks": 0
+    }
+  }
+}

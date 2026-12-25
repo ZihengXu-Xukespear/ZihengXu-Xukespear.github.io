@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RUA - Ziheng Xu</title>
+  <meta name="description" content="Five PiPER simulations show how a robot can hold its grasp through a spoken correction. Explore the recorded timing, control architecture and paired experiments.">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/main.css">
+  <link rel="stylesheet" href="../../assets/custom.css">
+  <link rel="stylesheet" href="../../assets/research.css">
+  <link rel="stylesheet" href="../../assets/rua/project.css">
+  <script src="../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="masthead"><div class="masthead__inner-wrap"><div class="masthead__menu"><nav class="greedy-nav" aria-label="Main navigation">
+<button class="mobile-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation-links">&#9776;</button><ul class="visible-links" id="navigation-links"><li class="masthead__menu-item masthead__menu-item--lg"><a href="../../index.html">Ziheng Xu</a></li><li class="masthead__menu-item"><a href="../../research/index.html" aria-current="true">Research</a></li><li class="masthead__menu-item"><a href="../../activities/index.html">Award</a></li></ul></nav></div></div></div>
+<main id="content" class="project-page rua-page">
+  <header class="project-header">
+    <a class="project-back" href="../index.html">Research</a>
+    <h1>RUA</h1>
+    <p class="project-subtitle">Full-Duplex Voice Control for Robot Manipulation</p>
+    <p class="project-authors"><a href="../../index.html">Ziheng Xu</a></p>
+    <p class="project-meta">South China University of Technology · 2026</p>
+    <div class="project-links">
+      <a href="#demo">Watch demos</a>
+      <a href="#method">How it works</a>
+      <a href="#results">Evaluation</a>
+      <a href="../../assets/rua/architecture.pdf">Architecture PDF</a>
+    </div>
+  </header>
+  <div class="project-abstract">
+    <p>“Change of plan. Stack it on the white block.” PiPER is already carrying the red block toward a blue pad. As soon as it detects speech, the controller holds the arm and keeps the fingers closed. The robot can wait for the rest of the sentence without letting go.</p>
+  </div>
+
+  <section id="demo" aria-label="Five simulated manipulation trials">
+    <nav class="runs" aria-label="Choose a simulation">
+      <a href="../../assets/rua/01.mp4" data-times="8.22,11.36,12.02,18.18" data-name="Change the destination during grasp closure" data-speech="“Wait, put it on the yellow pad instead.”" data-outcome="Both fingers have touched the block, but the table still supports it. PiPER lifts the block and places it 2.90 mm from the center of the yellow pad."><img src="../../assets/rua/01-thumb.jpg" width="416" height="236" alt=""><span>01</span>Redirect</a>
+      <a href="../../assets/rua/02.mp4" data-times="10.52,15.04,15.86,22.42" data-name="Add a stop during transport" data-speech="“Hold it over the green pad for inspection, then finish the delivery.”" data-outcome="PiPER holds the red block above green for 1.60 seconds, then delivers it to yellow. This trial tests the requested pause. It does not include a defect detector."><img src="../../assets/rua/02-thumb.jpg" width="416" height="236" alt=""><span>02</span>Inspect</a>
+      <a href="../../assets/rua/03.mp4" data-times="9.92,13.52,14.08,18.56" data-name="Stack two blocks during a transfer" data-speech="“Change of plan. Stack it on the white block.”" data-outcome="PiPER changes course in midair and opens its fingers at 17.02 s. The red block rests on the white one with 2.59 mm of horizontal offset after the gripper withdraws." aria-current="true"><img src="../../assets/rua/03-thumb.jpg" width="416" height="236" alt=""><span>03</span>Stack</a>
+      <a href="../../assets/rua/04.mp4" data-times="8.70,13.14,13.76,37.22" data-name="Turn one lift into a three-move swap" data-speech="“Now swap the red and white blocks. Use green as a buffer.”" data-outcome="The red block moves to green, freeing yellow for the white block. PiPER picks up red again and puts it on blue. The largest placement error across the three moves is 3.50 mm."><img src="../../assets/rua/04-thumb.jpg" width="416" height="236" alt=""><span>04</span>Swap</a>
+      <a href="../../assets/rua/05.mp4" data-times="10.08,14.86,15.48,22.64" data-name="Change the destination and add a button press" data-speech="“Use the yellow pad instead. Then, press the green button.”" data-outcome="After putting the red block on yellow, PiPER presses a spring-loaded button. The plunger reaches 9.28 mm from its zero position and returns to 0.52 mm after release."><img src="../../assets/rua/05-thumb.jpg" width="416" height="236" alt=""><span>05</span>Press</a>
+    </nav>
+    <video class="player" controls playsinline preload="metadata" poster="../../assets/rua/03.jpg" width="1600" height="900" src="../../assets/rua/03.mp4" aria-label="PiPER changes course and stacks the red block on the white block in simulation">
+      <track kind="captions" label="English speech" srclang="en" src="../../assets/rua/03.vtt">
+      <a href="../../assets/rua/03.mp4">Watch the stacking trial</a>
+    </video>
+    <div class="events" role="group" aria-label="Jump to an event in this trial" hidden>
+      <button type="button"><time></time>Speech detected</button>
+      <button type="button"><time></time>Final transcript</button>
+      <button type="button"><time></time>Plan received</button>
+      <button type="button"><time></time>Task complete</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <h2 data-field="name">Stack two blocks during a transfer</h2>
+      <p data-field="speech">“Change of plan. Stack it on the white block.”</p>
+      <p data-field="outcome">PiPER changes course in midair and opens its fingers at 17.02 s. The red block rests on the white one with 2.59 mm of horizontal offset after the gripper withdraws.</p>
+    </div>
+    <p class="small">All five videos show MuJoCo simulations. The line inside the scene describes the robot’s action. English subtitles follow the recorded speech, while the lower-right panel shows what the recognizer knew at each instant.</p>
+    <div class="rua-links"><a class="direct" href="../../assets/rua/03.mp4">Open video</a><a class="captions" href="../../assets/rua/03.vtt" download>English captions</a><a href="../../assets/rua/trials.json">Five trial records</a></div>
+  </section>
+
+  <section class="project-section" id="method">
+    <h2>How a correction changes the motion</h2>
+    <p>A desktop agent such as <a href="https://github.com/MiG-NJU/MiniSkydive">MiniSkydive</a> can cancel a queued click and inspect the next screen. A robot may already be supporting a load. RUA gives the audio stream a direct way to pause the current motion while a separate process works out what the operator wants.</p>
+    <figure class="figure">
+      <a href="../../assets/rua/architecture.pdf" aria-label="Open the architecture figure as a PDF"><img src="../../assets/rua/architecture.png" width="1920" height="1056" loading="lazy" alt="The speech detector holds arm and gripper targets at 9.92 seconds. Whisper and Qwen process the correction. At 14.08 seconds the controller accepts STACK and replans from the current pose."></a>
+      <figcaption>The waveforms and gripper views come from trial 03. The control loop keeps running during the 4.16 seconds between detecting the correction and accepting the new plan.</figcaption>
+    </figure>
+    <div class="rua-links"><a href="../../assets/rua/architecture.pdf">View PDF</a><a href="../../assets/rua/architecture.pptx" download>Editable PowerPoint</a></div>
+    <h3>1. React to speech before the words are clear</h3>
+    <p>I streamed prerecorded English speech into the recognizer in 20 ms chunks at playback speed. On the second utterance, the steering channel from <a href="https://github.com/DAGroup-PKU/PyRUA-Lean">PyRUA-Duplex</a> pauses the old trajectory. The servo keeps the last arm and finger targets while MuJoCo continues to simulate gravity and contact.</p>
+    <p>In the stacking trial, Whisper tiny.en first produced “Step,” then “Stack it on the whiteboard.” At 13.52 s it settled on “Stack it on the white block.” The display shows these revisions. Only the final transcript can request a new plan.</p>
+    <h3>2. Ask the model for an action the controller can execute</h3>
+    <p>Each trial uses a separate <a href="../pikadive/index.html">Pikadive</a> session. Qwen3.6-35B-A3B runs on a remote GPU server and receives the transcript, a scene image and the current task state. It chooses from a small set of actions available in that scene. The client checks the response before passing it to the controller.</p>
+    <p>For example, <code>STACK</code> replaces the destination of a block already in the gripper. <code>SWAP</code> expands locally into three transfers through a free pad. The model chooses the operation. The local controller computes the joint targets.</p>
+    <h3>3. Check the grasp and the landing</h3>
+    <p>The controller uses simulated object poses, finger forces and support contacts. An inverse kinematics solver and smooth joint interpolation generate targets at 50 Hz. MuJoCo integrates contact every millisecond. Each 40 mm cube weighs 40 g and moves under gravity and friction, with no artificial attachment to the fingers.</p>
+    <p>For a stack, the controller waits for support from the lower block before opening the gripper. The trial audit checks that contact persists after withdrawal and measures the horizontal offset between the two centers.</p>
+  </section>
+
+  <section class="project-section" id="results">
+    <h2>When should the arm pause?</h2>
+    <p>I tested three ways of timing the pause. Each used the same five tasks and nine interruption points per task, with three points each during finger closure, lift and transport. For each of the 135 runs, I replayed the recorded action choice and response times. The recognizer and model did not run again. This isolates the effect of timing on the controller.</p>
+    <div class="scroll" role="region" aria-label="Paired PiPER interruption results" tabindex="0">
+      <table aria-label="Grip and release at model reply, block travel and final task success">
+        <thead><tr><th scope="col">Pause rule</th><th scope="col">Grip<br>held ↑</th><th scope="col">Release<br>begun ↓</th><th scope="col">New goal<br>met ↑</th><th scope="col">Block<br>travel ↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Wait for model reply</th><td>18/45</td><td>35/45</td><td>0/45</td><td>366.8 mm</td></tr>
+          <tr><th scope="row">Wait for final transcript</th><td>27/45</td><td>22/45</td><td>0/45</td><td>358.5 mm</td></tr>
+          <tr class="ours"><th scope="row">RUA at speech onset</th><td>45/45</td><td>0/45</td><td>45/45</td><td>9.3 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The two delayed rules are ablations of this controller. A held grip means force above 0.01 N on both fingers when the model replies. Release can start before contact disappears. Travel is the median cumulative path of the red block from detected onset to reply. The block can still settle when the targets are fixed.</p>
+    <div class="rua-links"><a href="../../assets/rua/interruptions.csv" download>Interruption records (CSV)</a><a href="../../assets/rua/outcomes.csv" download>Terminal outcomes (CSV)</a></div>
+    <p><strong>Why did both delayed rules miss every new goal?</strong> This controller accepts a new destination only while closing the fingers, lifting or carrying. With the recorded delays, every late reply arrived after the arm had moved beyond those phases. The arm has no recovery routine for picking the block up again. These results describe that design constraint on 45 related test points.</p>
+    <p class="small">After an accepted correction, the audit checks lift, support, release, placement within 15 mm and withdrawal, plus task-specific conditions such as a stable stack or a button reset. Rejected changes remain in the denominator. Each replay includes one second of settling after completion or rejection.</p>
+    <h3>What the five videos measure</h3>
+    <p>Across ten requests, the mean time from sending the transcript to receiving the action was <strong>617 ms</strong>, including the network round trip. This excludes speech and transcription. Across the five corrections, the median time from speech detection to the model reply was <strong>5.06 s</strong>. That gap explains why the arm needs a local pause.</p>
+    <p>The videos are selected successful trials with scripted interruption stages. Replaying their control decisions reproduced all 6,324 recorded joint configurations. The five runs alone cannot estimate success on unfamiliar commands or objects.</p>
+    <h3>Physical limits of the grasp</h3>
+    <p>I also ran the single-goal controller on all six scenes in the development and confirmation sets of the <a href="https://github.com/Dvidia-Inference/dvidia-training/blob/c9a72584b4f35c38ad2616894f56da719bba0182/docs/piper-contact-pilot.md">DVIDIA PiPER contact pilot</a>. These 20-second trials use the original simulator and scorer. The controller receives the target directly, without speech or a language model.</p>
+    <div class="scroll" role="region" aria-label="Static contact evaluation" tabindex="0">
+      <table aria-label="Static contact evaluation by friction">
+        <thead><tr><th scope="col">Contact condition</th><th scope="col">Success</th><th scope="col">Time to success</th><th scope="col">Final error</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nominal friction</th><td>4/4</td><td>9.92 s</td><td>2.83 mm</td></tr>
+          <tr><th scope="row">Low friction</th><td>0/2</td><td>—</td><td>122.29 mm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">The controller completed four of six scenes, matching the original controller’s success count. Both failed to sustain a lift at low friction. Time is the mean over successes. Final error includes all scenes in the corresponding row. <a href="../../assets/rua/contact.json">Contact results (JSON)</a></p>
+    <details class="ref">
+      <summary>Related work · Published PyRUA results on RT-Bench</summary>
+      <p>I recalculated the results from both public <a href="https://dagroup-pku.github.io/PyRUA-Lean/docs/papers/pyrua-duplex/">RT-Bench</a> logs. Each contains 60 pairs of episodes across four interventions. These upstream tests use LIBERO, simulator events and text instructions. Their success rates cannot rank the voice-controlled PiPER trials.</p>
+      <div class="scroll" role="region" aria-label="Published RT-Bench results" tabindex="0">
+        <table aria-label="Upstream success counts and median wall time on RT-Bench">
+          <thead><tr><th scope="col">Published setting</th><th scope="col">Release</th><th scope="col">PyRUA-Duplex</th><th scope="col">Median time<br>Release → Duplex</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Local model</th><td>51/60</td><td>55/60</td><td>19.97 → 12.35 s</td></tr>
+            <tr><th scope="row">Hosted API</th><td>48/60</td><td>56/60</td><td>90.72 → 35.24 s</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rua-links"><a href="../../assets/rua/rt-bench.json">Recomputed metrics</a><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/blob/e5b83b2c1d096893a8d79ffa39f1c30038a8143e/docs/benchmarks/rt_bench_3seed_pairs.jsonl">Local experiment log</a><a href="https://github.com/DAGroup-PKU/PyRUA-Lean/blob/e5b83b2c1d096893a8d79ffa39f1c30038a8143e/docs/benchmarks/hosted_api_rt_bench_3seed_pairs.jsonl">Hosted experiment log</a></div>
+    </details>
+  </section>
+
+  <section class="project-section" id="hardware">
+    <h2>From simulation to a physical PiPER</h2>
+    <p>The planned setup pairs a fixed camera behind and to the right of the arm with a wrist camera. The fixed view covers the workspace and the landing pads. The wrist view follows the fingertips when the arm obscures the grasp.</p>
+    <p>The laptop handles microphone input and pairs the two RGB-D streams. It checks camera identity, timing and depth validity before sending a paired image and the transcript for remote inference. The fixed camera needs one transform into the robot base frame. The wrist camera needs a separate hand–eye calibration and the arm pose at exposure time.</p>
+    <p class="small">The hardware interface currently runs in observation mode with motor commands disabled. Camera synchronization, calibration and physical grasping still require on-robot validation.</p>
+  </section>
+</main>
+<script src="../../assets/rua/player.js" defer></script>
+</body>
+</html>

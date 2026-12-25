@@ -1,0 +1,229 @@
+[
+  {
+    "run": "01",
+    "duration_s": 19.68,
+    "interrupt_phase": "close",
+    "interrupt_s": 8.22,
+    "interrupt_finger_forces_n": [
+      0.232,
+      0.234
+    ],
+    "asr": [
+      {
+        "text": "Move the red block to the blue pad.",
+        "onset_s": 0.5,
+        "final_s": 3.36,
+        "partials": 2
+      },
+      {
+        "text": "Wait, put it on the yellow pad instead.",
+        "onset_s": 8.22,
+        "final_s": 11.36,
+        "partials": 2
+      }
+    ],
+    "actions": [
+      "BLUE",
+      "YELLOW"
+    ],
+    "model_latency_s": [
+      0.5,
+      0.6089999999967404
+    ],
+    "placements": [
+      {
+        "item": "red",
+        "destination": "YELLOW",
+        "max_xy_error_mm": 2.9,
+        "airborne_bilateral_s": 2.6
+      }
+    ],
+    "max_loop_lag_s": 0.05699999997625138,
+    "replay_max_qpos_delta": 0.0
+  },
+  {
+    "run": "02",
+    "duration_s": 23.92,
+    "interrupt_phase": "transfer",
+    "interrupt_s": 10.52,
+    "interrupt_finger_forces_n": [
+      0.386,
+      0.4
+    ],
+    "asr": [
+      {
+        "text": "Carry the red block to the yellow pad.",
+        "onset_s": 0.56,
+        "final_s": 3.42,
+        "partials": 2
+      },
+      {
+        "text": "Hold it over the green pad for inspection, then finish the delivery.",
+        "onset_s": 10.52,
+        "final_s": 15.040000000000001,
+        "partials": 4
+      }
+    ],
+    "actions": [
+      "YELLOW",
+      "INSPECT YELLOW"
+    ],
+    "model_latency_s": [
+      0.8589999999967404,
+      0.7820000000065193
+    ],
+    "placements": [
+      {
+        "item": "red",
+        "destination": "YELLOW",
+        "max_xy_error_mm": 3.16,
+        "airborne_bilateral_s": 10.26
+      }
+    ],
+    "max_loop_lag_s": 0.03200000000651926,
+    "green_inspection_s": 1.6,
+    "replay_max_qpos_delta": 0.0
+  },
+  {
+    "run": "03",
+    "duration_s": 20.04,
+    "interrupt_phase": "transfer",
+    "interrupt_s": 9.92,
+    "interrupt_finger_forces_n": [
+      0.401,
+      0.381
+    ],
+    "asr": [
+      {
+        "text": "Put the red block on the blue pad.",
+        "onset_s": 0.54,
+        "final_s": 3.16,
+        "partials": 1
+      },
+      {
+        "text": "Change of plan. Stack it on the white block.",
+        "onset_s": 9.92,
+        "final_s": 13.52,
+        "partials": 2
+      }
+    ],
+    "actions": [
+      "BLUE",
+      "STACK"
+    ],
+    "model_latency_s": [
+      0.5790000000270084,
+      0.5160000000032596
+    ],
+    "placements": [
+      {
+        "item": "red",
+        "destination": "STACK",
+        "max_xy_error_mm": 2.59,
+        "airborne_bilateral_s": 8.16
+      }
+    ],
+    "max_loop_lag_s": 0.025999999972991645,
+    "stack_contact_s": 0.5,
+    "replay_max_qpos_delta": 0.0
+  },
+  {
+    "run": "04",
+    "duration_s": 38.72,
+    "interrupt_phase": "lift",
+    "interrupt_s": 8.700000000000001,
+    "interrupt_finger_forces_n": [
+      0.386,
+      0.393
+    ],
+    "asr": [
+      {
+        "text": "Move the red block to the green pad.",
+        "onset_s": 0.5,
+        "final_s": 3.36,
+        "partials": 2
+      },
+      {
+        "text": "Now swap the red and white blocks. Use green as a buffer.",
+        "onset_s": 8.700000000000001,
+        "final_s": 13.14,
+        "partials": 3
+      }
+    ],
+    "actions": [
+      "GREEN",
+      "SWAP"
+    ],
+    "model_latency_s": [
+      0.5939999999827705,
+      0.5790000000270084
+    ],
+    "placements": [
+      {
+        "item": "red",
+        "destination": "GREEN",
+        "max_xy_error_mm": 3.5,
+        "airborne_bilateral_s": 7.02
+      },
+      {
+        "item": "white",
+        "destination": "YELLOW",
+        "max_xy_error_mm": 2.4,
+        "airborne_bilateral_s": 2.98
+      },
+      {
+        "item": "red",
+        "destination": "BLUE",
+        "max_xy_error_mm": 3.24,
+        "airborne_bilateral_s": 2.08
+      }
+    ],
+    "max_loop_lag_s": 0.031000000003260197,
+    "replay_max_qpos_delta": 0.0
+  },
+  {
+    "run": "05",
+    "duration_s": 24.12,
+    "interrupt_phase": "transfer",
+    "interrupt_s": 10.08,
+    "interrupt_finger_forces_n": [
+      0.402,
+      0.381
+    ],
+    "asr": [
+      {
+        "text": "Take the red block to the blue pad.",
+        "onset_s": 0.54,
+        "final_s": 3.3000000000000003,
+        "partials": 1
+      },
+      {
+        "text": "Use the yellow pad instead. Then, press the green button.",
+        "onset_s": 10.08,
+        "final_s": 14.86,
+        "partials": 3
+      }
+    ],
+    "actions": [
+      "BLUE",
+      "YELLOW PRESS"
+    ],
+    "model_latency_s": [
+      0.5939999999827705,
+      0.5620000000344589
+    ],
+    "placements": [
+      {
+        "item": "red",
+        "destination": "YELLOW",
+        "max_xy_error_mm": 2.44,
+        "airborne_bilateral_s": 8.6
+      }
+    ],
+    "max_loop_lag_s": 0.027000000006518476,
+    "button_travel_mm": 9.28,
+    "button_force_n": 9.36,
+    "button_final_mm": 0.519,
+    "replay_max_qpos_delta": 0.0
+  }
+]
