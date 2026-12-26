@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ForeDex - Ziheng Xu</title>
-  <meta name="description" content="ForeDex, a collaborative research project on glove-free dexterous robot teleoperation for unseen operators.">
+  <title>ForeDex · Glove-Free Dexterous Teleoperation</title>
+  <meta name="description" content="ForeDex combines forearm muscle sensing and wrist tracking to let new operators control a dexterous robot hand without gloves or individual calibration.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/main.css">
   <link rel="stylesheet" href="../../assets/custom.css">
@@ -20,14 +20,13 @@
     <a class="project-back" href="../index.html">Research</a>
     <h1>ForeDex</h1>
     <p class="project-subtitle">Calibration-Free Dexterous Teleoperation from Forearm sEMG for Unseen Operators</p>
-    <p class="project-meta">Collaborative research · July–September 2026</p>
     <div class="project-links">
       <a href="#demo">Watch demo</a>
     </div>
   </header>
 
   <div class="project-abstract" id="overview" aria-label="Abstract">
-    <p>Glove-free dexterous teleoperation using an eight-channel forearm sEMG armband and a wrist tracker to control a Linker Hand L20 on a RealMan arm while leaving the operator's fingers completely uninstrumented. A signal encoder initialized with self-supervised PULSE pretraining is jointly trained with a causal Transformer pose decoder on historical paired EMG–Wuji-glove recordings to predict bone directions and reconstruct a wrist-local hand skeleton for fixed geometric retargeting — requiring zero on-site fine-tuning or glove calibration. Achieves 15.21 mm MPJPE<sub>15</sub> on recording holdouts and 20.26 mm on unseen participants, and across 2,200 physical trials over 11 tasks (2 seen and 8 unseen operators) reaches 80.4% / 67.5% precision-pinch and 80.0% / 65.2% power-grasp success.</p>
+    <p>ForeDex lets a new operator control a robotic arm and hand while keeping every finger free. A model trained across operators reconstructs finger motion from forearm muscle signals as they arrive. Wrist tracking guides the reach, and a geometric mapping transfers the predicted hand pose to the robot’s fingers. The same interface supports precision pinches and power grasps without a glove or a personal calibration session.</p>
   </div>
 
   <section id="demo" class="project-section">

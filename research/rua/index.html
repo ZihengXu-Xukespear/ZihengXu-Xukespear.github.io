@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FlowRUA - Ziheng Xu</title>
-  <meta name="description" content="How a robot can accept a spoken correction while carrying an object. Watch two physical PiPER demonstrations and five simulated tasks, and explore the controller and its evaluation.">
+  <title>FlowRUA · Full-Duplex Robot Control</title>
+  <meta name="description" content="FlowRUA combines streaming speech, visual context and robot feedback to revise a manipulation plan while the robot is carrying an object.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/main.css">
   <link rel="stylesheet" href="../../assets/custom.css">
@@ -22,8 +22,6 @@
     <a class="project-back" href="../index.html">Research</a>
     <h1>FlowRUA</h1>
     <p class="project-subtitle">Full-Duplex Robot Control with Streaming Speech</p>
-    <p class="project-authors"><a href="../../index.html">Ziheng Xu</a></p>
-    <p class="project-meta">South China University of Technology · 2026</p>
 
     <div class="project-links">
       <a href="#demo">Real robot</a>
@@ -34,7 +32,7 @@
     </div>
   </header>
   <div class="project-abstract">
-    <p>“Wait, take the pen out first.” A correction can arrive while the arm is already reaching for a block. FlowRUA listens throughout the motion and pauses the current plan as soon as speech begins. The planner can then interpret the full instruction before choosing what to do next.</p>
+    <p>FlowRUA brings spoken feedback into the robot’s control loop. A person can change the destination of an object already in the gripper or add a step before delivery. Speech onset pauses the current plan. Once the instruction is complete, the planner uses the scene, the held object and the current phase of motion to decide which actions can change and which must continue.</p>
   </div>
 
   <section class="project-section" id="demo" aria-labelledby="physical-title">
@@ -66,7 +64,7 @@
       </figure>
 
     </div>
-    <p class="small">These clips show the physical PiPER arm. We added Mandarin voiceovers after filming to illustrate the intended corrections. The simulation videos use time-stamped speech and control events from the runs.</p>
+    <p class="small">These clips show the physical PiPER arm. Mandarin voiceovers added after filming illustrate the intended corrections. The simulation videos use time-stamped speech and control events from the runs.</p>
     <noscript><p>Enable JavaScript to play these clips with synchronized captions.</p></noscript>
   </section>
 
@@ -108,7 +106,7 @@
 
   <section class="project-section" id="method">
     <h2>Method</h2>
-    <p>We study manipulation under spoken goal revisions. At each control step the arm has a physical state and a plan for the remaining task. A correction can invalidate the plan while the arm still supports the object. We therefore let speech onset interrupt progression through the plan, and require a separate decision before the controller can commit to a new motion.</p>
+    <p>FlowRUA supports changes to a manipulation goal during execution. At each control step the arm has a physical state and a plan for the remaining task. A correction can invalidate the plan while the arm still supports the object. Speech onset therefore pauses the plan. The controller waits for a separate decision before committing to a new motion.</p>
     <figure class="figure">
       <a href="../../assets/rua/architecture.pdf?v=real2" aria-label="Open the full-resolution architecture PDF">
         <img src="../../assets/rua/architecture.png?v=real2" width="2700" height="1500" loading="lazy" alt="FlowRUA combines speech, global and wrist views, and task state to revise motion. PiPER returns the blue cube to the table, moves the green block and places both objects in the tray.">
@@ -119,7 +117,7 @@
 
     <h3>1. Concurrent perception and execution</h3>
     <p>The speech recognizer consumes audio in 20 ms frames while the motion controller advances independently. It emits three kinds of events. Onset signals that a new turn has begun. Partial transcripts supply provisional text for display. A final transcript supplies the instruction for planning. Speech activity alone triggers the pause, before the recognizer identifies any words.</p>
-    <p>For the dual-view configuration, the observation pairs a fixed view of the work surface with a wrist view of the fingertips. The fixed view provides the spatial relationships among objects and support surfaces. The wrist view shows the region around the fingertips from a complementary angle. We check frame age, inter-camera timing and depth validity before pairing the views. The planner receives the scene together with the active object, current destination and manipulation phase.</p>
+    <p>For the dual-view configuration, the observation pairs a fixed view of the work surface with a wrist view of the fingertips. The fixed view provides the spatial relationships among objects and support surfaces. The wrist view shows the region around the fingertips from a complementary angle. The system checks frame age, inter-camera timing and depth validity before pairing the views. The planner receives the scene together with the active object, current destination and manipulation phase.</p>
 
     <h3>2. Interrupting a plan without releasing the object</h3>
     <p>Let <var>r</var><sub>t</sub> denote the vector of commanded arm joint positions and gripper opening, and let <var>k</var><sub>t</sub> index progress within the current motion. If speech begins at step <var>τ</var>, the simulation controller applies the following rule until it accepts a replacement at step <var>κ</var>.</p>
@@ -130,7 +128,7 @@
     <p>The servo continues to track the held reference. Gravity, friction and contact forces still affect the object, so its measured pose can change during the pause. The controller continues to observe the grasp. This lets the planner revise the destination without first opening the fingers or replaying the approach.</p>
 
     <h3>3. Selecting and validating a revised skill</h3>
-    <p>We separate the operator’s intended outcome from the joint motion needed to achieve it. A vision-language model maps the final transcript, scene observation and task state to one of a finite set of skills. The scene determines the available choices. For example, a pad occupied by another block is unavailable for ordinary placement, but the upper face of that block can serve as the support for a stacking action.</p>
+    <p>The planner selects the intended outcome and the controller computes the joint motion needed to achieve it. A vision-language model maps the final transcript, scene observation and task state to one of a finite set of skills. The scene determines the available choices. For example, a pad occupied by another block is unavailable for ordinary placement, but the upper face of that block can serve as the support for a stacking action.</p>
     <p>The controller checks the proposed skill before replacing any remaining actions. In simulation, a correction can redirect the active object during finger closure, lift or transfer. A change during transfer starts a new trajectory from the current reference. A change during closure preserves the grasp sequence and updates the destination for transport. Compound skills expand into ordered moves, so an exchange can first free a destination by moving one object to a spare pad.</p>
 
     <h3>4. Contact-aware motion and release</h3>
@@ -147,7 +145,7 @@
 
   <section class="project-section" id="results">
     <h2>Interruption timing in simulation</h2>
-    <p>We compare three pause rules on the same 45 interruption points across five tasks in simulation. Each replay uses the recorded plan and response times, varying only when the controller pauses. The 135 runs isolate the effect of pause timing under the controller’s phase restrictions.</p>
+    <p>The simulation compares three pause rules at the same 45 interruption points across five tasks. Each replay uses the recorded plan and response times, varying only when the controller pauses. The 135 runs isolate the effect of pause timing under the controller’s phase restrictions.</p>
     <div class="scroll" role="region" aria-label="Paired PiPER interruption results" tabindex="0">
       <table aria-label="Grip and release at model reply, block travel and final task success">
         <thead><tr><th scope="col">Pause rule</th><th scope="col">Grip<br>held ↑</th><th scope="col">Release<br>begun ↓</th><th scope="col">New goal<br>met ↑</th><th scope="col">Block<br>travel ↓</th></tr></thead>

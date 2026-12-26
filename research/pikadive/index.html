@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pikadive - Ziheng Xu</title>
-  <meta name="description" content="Pikadive is a full-duplex Windows desktop agent using Qwen3.6-35B-A3B and vLLM. Explore three annotated demos, the architecture and the Skydive-Arena results.">
+  <title>Pikadive · Full-Duplex Desktop Agent</title>
+  <meta name="description" content="Pikadive combines streaming speech, screen perception and visual memory to carry out and revise multistep tasks on a Windows desktop.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/main.css">
   <link rel="stylesheet" href="../../assets/custom.css">
@@ -20,9 +20,7 @@
   <header class="project-header">
     <a class="project-back" href="../index.html">Research</a>
     <h1>Pikadive</h1>
-    <p class="project-subtitle">A full-duplex desktop agent for Windows with Qwen3.6-35B-A3B</p>
-    <p class="project-authors"><a href="../../index.html">Ziheng Xu</a></p>
-    <p class="project-meta">South China University of Technology · 2026</p>
+    <p class="project-subtitle">A Full-Duplex Desktop Agent for Windows</p>
     <div class="project-links">
       <a href="#demo">Watch demos</a>
       <a href="#method">How it works</a>
@@ -32,7 +30,7 @@
   </header>
 
   <div class="project-abstract">
-    <p>What happens if I change my mind just before a click? Pikadive streams microphone audio and screen updates from Windows to a Qwen model on Linux. When I start speaking again, the client can pause pending input and wait for the corrected instruction.</p>
+    <p>Pikadive brings continuous perception and action to desktop tasks. A fast control loop follows changes on screen and issues mouse and keyboard commands. For decisions that depend on earlier events, the agent can revisit past screens and check the effects of its actions. Speech can interrupt the command queue at any point, so a person can revise the goal or take over before the next click.</p>
   </div>
 
   <section id="demo" class="project-section" aria-labelledby="demo-heading">
@@ -72,7 +70,7 @@
         </button>
       </div>
     </div>
-    <p class="pika-caption">The cup demo replays the model’s recorded actions in Arena. The other two demonstrate scripted assistance. I added the Windows voice panel, bilingual narration and subtitles during editing. The waveform follows the Mandarin track. These clips show selected interactions and do not contribute to the benchmark scores below.</p>
+    <p class="pika-caption">The cup demo replays the model’s recorded actions in Arena. The other two demonstrate scripted assistance. The Windows voice panel, bilingual narration and subtitles were added during editing. The waveform follows the Mandarin track. These clips show selected interactions and do not contribute to the benchmark scores below.</p>
   </section>
 
   <section id="method" class="project-section">
@@ -87,16 +85,16 @@
       <h3>Capture and interruption</h3>
       <p>The Windows client captures changed screen frames and microphone audio independently. It sends them over a WebSocket through an SSH tunnel to a Linux server. Voice activity detection can pause dispatch before the final transcript arrives. The client can discard an outdated command that is still waiting. A click already sent to Windows cannot be recalled.</p>
       <h3>Fast actions and review</h3>
-      <p>I serve one BF16 Qwen3.6-35B-A3B model with vLLM, using tensor parallelism across two 80 GB A800 GPUs. The fast path streams executable commands with reasoning disabled. The review path can spend more tokens checking the latest screenshot against the requested change. Both paths use the same session history.</p>
-      <p>For a moving target, the real-time path samples a short sequence of frames. I tested an additional tracker that matches objects by appearance and motion. It depends on the scene layout, so I removed its coordinate hints from the general workflow. For tasks that require remembering an order or pairing faces with items, the agent can return to the review path.</p>
+      <p>The vLLM server runs one BF16 Qwen3.6-35B-A3B model across two 80 GB A800 GPUs using tensor parallelism. The fast path streams executable commands with reasoning disabled. The review path can spend more tokens checking the latest screenshot against the requested change. Both paths use the same session history.</p>
+      <p>For a moving target, the real-time path samples a short sequence of frames. An experimental tracker matches objects by appearance and motion. Its coordinate hints depend on the scene layout, so the general workflow omits them. For tasks that require remembering an order or pairing faces with items, the agent can return to the review path.</p>
       <h3>Execution and memory</h3>
-      <p>The client dispatches mouse and keyboard actions locally and returns the result with a fresh screen. The server keeps recent turns in a rolling context and can retrieve older screenshots from the same session. When I take control, the agent waits for an explicit handback. Cross-session memory is disabled in this deployment.</p>
+      <p>The client dispatches mouse and keyboard actions locally and returns the result with a fresh screen. The server keeps recent turns in a rolling context and can retrieve older screenshots from the same session. After a person takes control, the agent waits for an explicit handback. Cross-session memory is disabled in this deployment.</p>
     </div>
   </section>
 
   <section id="results" class="project-section">
     <h2>Evaluation on Skydive-Arena</h2>
-    <p>I evaluated a fixed real-time configuration on 11 of the 13 tasks. The measured mean was <strong>99.73 out of 1,000</strong>. Two music tasks had no valid model run. Counting both as zero gives a conservative 13-task lower bound of <strong>84.38</strong>. The assisted demos do not fill those gaps.</p>
+    <p>The evaluation used a fixed real-time configuration on 11 of the 13 tasks. The measured mean was <strong>99.73 out of 1,000</strong>. Two music tasks had no valid model run. Counting both as zero gives a conservative 13-task lower bound of <strong>84.38</strong>. The assisted demos do not fill those gaps.</p>
     <div class="pika-table" role="region" aria-label="Arena task scores" tabindex="0">
     <table>
       <caption>Table 1. Pikadive scores by task group</caption>
@@ -124,14 +122,14 @@
       </tbody>
     </table>
     </div>
-    <p class="pika-caption">This comparison includes only published configurations below the Pikadive lower bound. It is a selected subset of the <a href="https://arxiv.org/pdf/2612.35593v1#page=8">full benchmark table</a>. Nie et al. reported the reference scores using different models and runtime settings. I did not rerun those systems on the A800 server. The MiniSkydive row refers to its smaller local configuration.</p>
+    <p class="pika-caption">This comparison includes only published configurations below the Pikadive lower bound. It is a selected subset of the <a href="https://arxiv.org/pdf/2612.35593v1#page=8">full benchmark table</a>. Nie et al. reported the reference scores using different models and runtime settings. Those systems were not rerun on the A800 server. The MiniSkydive row refers to its smaller local configuration.</p>
     <h3>Where faster decisions helped and where they hurt</h3>
-    <p>In cup tracking, median time between decisions fell from 2.289 to 0.811 seconds. Timeouts fell from six to zero, but correct picks fell from two to one. On Memory Express, faster decisions improved parcel sorting from 6/62 to 36/62 while correct deliveries fell from 11/21 to 5/21. These results led me to keep review available for memory-heavy tasks.</p>
+    <p>In cup tracking, median time between decisions fell from 2.289 to 0.811 seconds. Timeouts fell from six to zero, but correct picks fell from two to one. On Memory Express, faster decisions improved parcel sorting from 6/62 to 36/62 while correct deliveries fell from 11/21 to 5/21. Pikadive therefore retains the review option for tasks that depend on memory.</p>
     <p>In a separate test with 24 paired requests, the median time to first token fell from 180.90 ms on one A800 to 131.85 ms on two. The timer measures inference startup. Speech recognition and action execution take additional time.</p>
   </section>
   <section class="project-section pika-credit">
     <h2>Code and benchmark credits</h2>
-    <p>I built Pikadive on <a href="https://github.com/MiG-NJU/MiniSkydive">MiniSkydive</a> by Nie et al. The games and built-in voice prompts come from <a href="https://github.com/MiG-NJU/MiniSkydive/tree/main/skydive-arena">Skydive-Arena</a>. My work covers the Windows interface, the remote Qwen deployment, changes to action timing and handover, and the local experiments described here.</p>
+    <p>Pikadive builds on <a href="https://github.com/MiG-NJU/MiniSkydive">MiniSkydive</a> by Nie et al. The games and built-in voice prompts come from <a href="https://github.com/MiG-NJU/MiniSkydive/tree/main/skydive-arena">Skydive-Arena</a>. Pikadive adds the Windows interface, remote Qwen inference and changes to action timing and handover. The experiments on this page evaluate that configuration.</p>
   </section>
 </main>
 <script src="../../assets/pikadive/player.js"></script>

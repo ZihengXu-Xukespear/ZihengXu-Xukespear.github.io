@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WholeDex - Ziheng Xu</title>
-  <meta name="description" content="WholeDex explores how grasp stability, placement accuracy and whole-body balance can guide vision-language-action models for humanoid manipulation.">
+  <title>WholeDex · Whole-Body Dexterous Manipulation</title>
+  <meta name="description" content="WholeDex coordinates finger motion, arm trajectories and posture so a humanoid can maintain a stable grasp throughout a reach.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/main.css">
   <link rel="stylesheet" href="../../assets/custom.css">
@@ -21,15 +21,13 @@
     <a class="project-back" href="../index.html">Research</a>
     <h1>WholeDex</h1>
     <p class="project-subtitle">Whole-Body Dexterous Manipulation with Vision-Language-Action Models</p>
-    <p class="project-authors"><a href="../../index.html">Ziheng Xu</a></p>
-    <p class="project-meta">South China University of Technology · 2026</p>
     <div class="project-links">
       <a href="#demo">Watch demo</a>
     </div>
   </header>
 
   <div class="project-abstract">
-    <p>A humanoid can follow a wrist trajectory closely and still drop the object. WholeDex asks how a vision-language-action model can learn from what happens <em>after</em> the controller executes a command. The project combines a Unitree G1 pick-and-place deployment with a proposed training method that traces predicted grasp and balance errors back to the actions that caused them.</p>
+    <p>WholeDex treats dexterous manipulation as a whole-body skill. On the Unitree G1, a vision-language-action policy coordinates finger motion with arm trajectories and posture, keeping the grasp stable as the robot lifts an object, turns its wrist and reaches over the rim of a box. The proposed training method uses a world model to trace predicted slips and losses of balance back to the actions that caused them.</p>
   </div>
 
   <section id="demo" class="g1-demo" aria-label="Real-robot demonstration">
@@ -41,7 +39,7 @@
       <h2>Keeping a grasp through a reach</h2>
       <p class="project-note">Unitree G1 · One continuous trial</p>
       <p>The G1 closes its right hand around an eggplant, lifts it from the table and carries it over the rim of a box. The wrist turns as the arm extends. The fingers have to keep the object steady through that turn, then open far enough to withdraw cleanly.</p>
-      <p>For the tabletop policy, I pair a 320 × 180 head-camera image with 14 finger angles, 14 arm angles and four torso commands. The model predicts a sequence of 30 actions, each with 36 values. The client checks the joint targets against the measured pose and rejects stale predictions.</p>
+      <p>The tabletop policy combines a 320 × 180 head-camera image with 14 finger angles, 14 arm angles and four torso commands. The model predicts a sequence of 30 actions, each with 36 values. The client checks the joint targets against the measured pose and rejects stale predictions.</p>
       <p class="project-note">The video shows the deployed controller. The differentiable training design below is under development.</p>
     </div>
   </section>
@@ -124,7 +122,7 @@
       <div class="g1-key"><span>New target · 528 ticks</span><span>Hold · 121 ticks</span></div>
     </figure>
     <p>In a separate test with live G1 observations and motor commands disabled, the median round trip across 21 warm requests was <strong>231 ms</strong>. The scheduler maintained a median interval of <strong>20.03 ms</strong>, yet it repeated the last target for 121 of 649 ticks. The longest hold lasted 0.92 seconds.</p>
-    <p>These pauses motivate an explicit delay model. During training, I plan to replay measured hold intervals so that the predicted motion reflects the targets actually available to the controller.</p>
+    <p>These pauses motivate an explicit delay model. The proposed training loop would replay measured hold intervals so that the predicted motion reflects the targets actually available to the controller.</p>
   </section>
 </main>
 </body>

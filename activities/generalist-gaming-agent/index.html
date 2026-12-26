@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Generalist Gaming Agent - Ziheng Xu</title>
-  <meta name="description" content="Generalist Gaming Agent by Ziheng Xu. Gameplay videos and a technical walkthrough of visual memory, asynchronous planning and real-time control.">
+  <meta name="description" content="The Generalist Gaming Agent combines visual memory, asynchronous planning and real-time control to adapt to unfamiliar games.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/main.css">
   <link rel="stylesheet" href="../../assets/custom.css">
@@ -66,7 +66,7 @@
   </section>
 
   <div class="project-abstract" id="overview">
-    <p>The game advances at 20 frames per second and accepts new input every four frames. A model can spend several of those 200 ms intervals deciding what to do. We split the task between a planner that reasons over recent events and an actor that keeps a short program of inputs running while the planner works.</p>
+    <p>The Generalist Gaming Agent adapts to unfamiliar games by comparing what it sees before and after each action. A visual planner uses that history to infer rules, recognize obstacles and revise its strategy. A faster controller keeps playing while the planner reasons. When a plan arrives, the controller checks whether its target still matches the scene and can discard advice that has gone stale.</p>
   </div>
   <nav class="project-toc" aria-label="On this page">
     <a href="#method">Architecture</a><a href="#perception">Visual memory</a><a href="#planning">Planning</a><a href="#control">Control</a><a href="#execution">Execution</a>
@@ -152,7 +152,7 @@
     </dl>
     <h3>Decide whether a delayed plan still applies</h3>
     <p>Every planning request carries the game identity and source time. The agent discards replies from an earlier game. A large scene transition can also prevent a reply from immediately issuing a move.</p>
-    <p>In our visual verification experiment, we stored the source crop and a grayscale copy of the screen with each request. A precise turn required a matching scene and crop, a source age of at most 30 game seconds, and a visual match around the target. The local check examines a 5 × 5 neighborhood on the grayscale grid, since a single tile can move while most of the board stays still.</p>
+    <p>The visual verification experiment stored the source crop and a grayscale copy of the screen with each request. A precise turn required a matching scene and crop, a source age of at most 30 game seconds, and a visual match around the target. The local check examines a 5 × 5 neighborhood on the grayscale grid, since a single tile can move while most of the board stays still.</p>
     <aside class="worked-example"><strong>Example · A menu closes during planning</strong><p>The planner has learned that Enter confirms a selection. By the time it returns a click coordinate, the menu has disappeared. The actor can retain the rule about Enter while discarding the old button location.</p></aside>
   </section>
 
@@ -179,15 +179,15 @@
           <div><b>Press Enter</b><span>Confirm the selection</span></div>
         </div>
       </div>
-      <figcaption><strong>Input trace on a 640 × 480 viewport</strong><span>Our browser test recorded the click, wheel event and Enter key in order. Each command retains its place even when the game exposes scrolling as a separate tool.</span></figcaption>
+      <figcaption><strong>Input trace on a 640 × 480 viewport</strong><span>The browser test recorded the click, wheel event and Enter key in order. Each command retains its place even when the game exposes scrolling as a separate tool.</span></figcaption>
     </figure>
     <h3>Verify execution and recover from loops</h3>
     <p>An input receipt tells the agent whether the game accepted a command. The next frames show whether anything moved. The controller remembers commands with no visible effect under a coarse screen fingerprint. Four identical commands with very little visual response trigger a loop warning for the planner.</p>
-    <p>We tested numeric keys, mixed mouse and keyboard events, and the difference between a skip and an explicit release. For example, <code>hold 2 300</code> means holding the number key 2 for 300 ms. A skip lets an existing input continue, while an empty key state can release it.</p>
+    <p>The tests covered numeric keys, mixed mouse and keyboard events, and the difference between a skip and an explicit release. For example, <code>hold 2 300</code> means holding the number key 2 for 300 ms. A skip lets an existing input continue, while an empty key state can release it.</p>
   </section>
 
   <footer class="implementation-note">
-    <p>Our work covers dual-rate control, visual checks on planner advice and browser-level input verification. The architecture also draws on <a href="https://www.kaggle.com/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190">ozertuu’s v21 implementation</a>. My best submission scored 0.421, in the silver medal range on the December 2026 public leaderboard.</p>
+    <p>The agent combines dual-rate control, visual checks on planner advice and browser-level input verification. The architecture also draws on <a href="https://www.kaggle.com/code/ozertuu/gga-agent-0-429?scriptVersionId=378721190">ozertuu’s v21 implementation</a>. The best submission scored 0.421, in the silver medal range on the December 2026 public leaderboard.</p>
   </footer>
 </main>
 </body>
