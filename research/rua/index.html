@@ -9,8 +9,8 @@
   <link rel="stylesheet" href="../../assets/main.css">
   <link rel="stylesheet" href="../../assets/custom.css">
   <link rel="stylesheet" href="../../assets/research.css">
-  <link rel="stylesheet" href="../../assets/rua/project.css?v=3">
-  <link rel="stylesheet" href="../../assets/rua/real.css?v=crop1">
+  <link rel="stylesheet" href="../../assets/rua/project.css?v=dual1">
+  <link rel="stylesheet" href="../../assets/rua/real.css?v=dual1">
   <script src="../../assets/site.js" defer></script>
 </head>
 <body>
@@ -42,16 +42,23 @@
         <h3>Clear the tray first</h3>
         <div class="real-screen">
           <video class="real-video" aria-label="Clear the tray first" width="576" height="456" playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nofullscreen nodownload noremoteplayback" poster="../../assets/rua/pen.jpg?v=crop1" src="../../assets/rua/pen.mp4?v=crop1">
-            <track kind="captions" label="English" srclang="en" src="../../assets/rua/pen.en.vtt" default>
-            <track kind="captions" label="中文" srclang="zh" src="../../assets/rua/pen.zh.vtt">
+            <track kind="captions" label="English" srclang="en" src="../../assets/rua/pen.en.vtt?v=dual1" default>
+            <track kind="captions" label="中文" srclang="zh" src="../../assets/rua/pen.zh.vtt?v=dual1">
           </video>
-          <div class="real-captions" aria-live="off" translate="no"></div>
+          <div class="real-captions" translate="no" hidden>
+            <span lang="zh-Hans"></span>
+            <span lang="en"></span>
+          </div>
+        </div>
+        <div class="real-transport" translate="no">
           <button type="button" class="real-controls" aria-label="Play Clear the tray first">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path class="play-icon" d="M7 4.5v15l12-7.5z"/>
               <path class="pause-icon" d="M5.5 5h4.6v14H5.5zM14 5h4.6v14H14z"/>
             </svg>
           </button>
+          <input class="real-seek" type="range" aria-label="Seek Clear the tray first" min="0" max="1" step="0.01" value="0" disabled>
+          <span class="real-time" aria-hidden="true">0:00 / –:––</span>
         </div>
         <figcaption>PiPER removes the pen before placing the green block in the tray.</figcaption>
       </figure>
@@ -59,16 +66,23 @@
         <h3>Green first, then blue</h3>
         <div class="real-screen">
           <video class="real-video" aria-label="Green first, then blue" width="576" height="456" playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nofullscreen nodownload noremoteplayback" poster="../../assets/rua/order.jpg?v=crop1" src="../../assets/rua/order.mp4?v=crop1">
-            <track kind="captions" label="English" srclang="en" src="../../assets/rua/order.en.vtt" default>
-            <track kind="captions" label="中文" srclang="zh" src="../../assets/rua/order.zh.vtt">
+            <track kind="captions" label="English" srclang="en" src="../../assets/rua/order.en.vtt?v=dual1" default>
+            <track kind="captions" label="中文" srclang="zh" src="../../assets/rua/order.zh.vtt?v=dual1">
           </video>
-          <div class="real-captions" aria-live="off" translate="no"></div>
+          <div class="real-captions" translate="no" hidden>
+            <span lang="zh-Hans"></span>
+            <span lang="en"></span>
+          </div>
+        </div>
+        <div class="real-transport" translate="no">
           <button type="button" class="real-controls" aria-label="Play Green first, then blue">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path class="play-icon" d="M7 4.5v15l12-7.5z"/>
               <path class="pause-icon" d="M5.5 5h4.6v14H5.5zM14 5h4.6v14H14z"/>
             </svg>
           </button>
+          <input class="real-seek" type="range" aria-label="Seek Green first, then blue" min="0" max="1" step="0.01" value="0" disabled>
+          <span class="real-time" aria-hidden="true">0:00 / –:––</span>
         </div>
         <figcaption>PiPER places the green block in the tray, then adds the blue cube.</figcaption>
       </figure>
@@ -87,10 +101,17 @@
       <a href="../../assets/rua/05.mp4" data-times="10.08,14.86,15.48,22.64" data-name="Press after delivery" data-speech="“Use the yellow pad instead. Then, press the green button.”"><img src="../../assets/rua/05-thumb.jpg" width="416" height="236" alt=""><span>05</span>Press</a>
     </nav>
     <div class="theater">
-      <video class="player" controls playsinline preload="metadata" poster="../../assets/rua/03.jpg" width="1600" height="900" src="../../assets/rua/03.mp4" aria-label="PiPER changes course and stacks the red block on the white block in simulation">
-        <track kind="captions" label="English speech" srclang="en" src="../../assets/rua/03.vtt">
-        <a href="../../assets/rua/03.mp4">Watch the stacking trial</a>
-      </video>
+      <div class="sim-screen">
+        <video class="player" controls playsinline preload="metadata" poster="../../assets/rua/03.jpg" width="1600" height="900" src="../../assets/rua/03.mp4" aria-label="PiPER changes course and stacks the red block on the white block in simulation">
+          <track kind="captions" label="English speech" srclang="en" src="../../assets/rua/03.vtt">
+          <track kind="subtitles" label="中文" srclang="zh" src="../../assets/rua/03.zh.vtt?v=dual1">
+          <a href="../../assets/rua/03.mp4">Watch the stacking trial</a>
+        </video>
+        <div class="sim-captions" translate="no" hidden>
+          <span lang="zh-Hans"></span>
+          <span lang="en"></span>
+        </div>
+      </div>
       <div class="transport" role="group" aria-label="Video playback" hidden>
         <button type="button" class="toggle">Play</button>
         <span class="elapsed" aria-hidden="true">0:00</span>
@@ -172,7 +193,7 @@
     <p>FlowRUA uses the steering channel and release gate from <a href="https://github.com/DAGroup-PKU/PyRUA-Lean">PyRUA-Lean</a>. The simulation builds on the <a href="https://github.com/Dvidia-Inference/dvidia-training/blob/c9a72584b4f35c38ad2616894f56da719bba0182/docs/piper-contact-pilot.md">PiPER contact benchmark</a>.</p>
   </footer>
 </main>
-<script src="../../assets/rua/player.js?v=3" defer></script>
-<script src="../../assets/rua/real.js?v=crop1" defer></script>
+<script src="../../assets/rua/player.js?v=dual1" defer></script>
+<script src="../../assets/rua/real.js?v=dual1" defer></script>
 </body>
 </html>

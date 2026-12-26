@@ -5,10 +5,10 @@
   margin: 1rem 0 1.5rem;
 }
 
-/* The cards share title, picture and description rows, even after translation. */
+/* The cards share title, picture, playback and description rows, even after translation. */
 .rua-page .real-run {
   display: grid;
-  grid-row: span 3;
+  grid-row: span 4;
   grid-template-rows: subgrid;
   row-gap: 0;
   min-width: 0;
@@ -44,50 +44,76 @@
   cursor: pointer;
 }
 
+.rua-page .real-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 0 2px;
+  min-width: 0;
+  color: #f4f8fb;
+  background: #101f2d;
+}
+
 .rua-page .real-controls {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  flex: 0 0 40px;
+  height: 42px;
   padding: 0;
   margin: 0;
-  color: #fff;
-  background: rgb(12 28 40 / 78%);
-  border: 1px solid rgb(255 255 255 / 75%);
-  border-radius: 50%;
+  color: inherit;
+  background: transparent;
+  border: 0;
   cursor: pointer;
 }
 
-.rua-page .real-controls svg { width: 25px; height: 25px; fill: currentColor; }
-.rua-page .real-controls:hover { background: #096863; }
-.rua-page .real-controls:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.rua-page .real-controls svg { width: 23px; height: 23px; fill: currentColor; }
+.rua-page .real-controls:hover { color: #78e0d3; }
+.rua-page .real-transport :focus-visible { outline: 2px solid #78e0d3; outline-offset: -3px; }
 .real-controls:not(.is-playing) .pause-icon,
 .real-controls.is-playing .play-icon { display: none; }
 
+.rua-page .real-seek {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: #65e0d2;
+}
+
+.rua-page .real-time {
+  font: 13px/1.3 Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .rua-page .real-captions {
   position: absolute;
-  top: 10px;
-  left: 10px;
-  right: 10px;
+  top: 9px;
+  left: 9px;
+  right: 9px;
   width: fit-content;
-  max-width: calc(100% - 20px);
+  max-width: calc(100% - 18px);
   box-sizing: border-box;
   margin-inline: auto;
-  padding: .32rem .55rem;
-  border-radius: 4px;
+  padding: .35rem .58rem;
+  border-radius: 5px;
   color: #fff;
-  background: rgb(10 19 28 / 82%);
+  background: rgb(10 19 28 / 84%);
   text-align: center;
-  text-wrap: balance;
-  white-space: pre-line;
-  font: 600 clamp(13px, 1.25vw, 16px)/1.35 Arial, "Microsoft YaHei", sans-serif;
+  font: 600 clamp(14px, 1.28vw, 17px)/1.35 Arial, "Microsoft YaHei", sans-serif;
   pointer-events: none;
 }
 
-.rua-page .real-captions:empty { display: none; }
+.real-captions span { display: block; text-wrap: balance; }
+.real-captions [lang="en"] {
+  color: #eff7ff;
+  font-size: .93em;
+  margin-top: 2px;
+}
 
 .rua-page .real-run figcaption {
   display: block;

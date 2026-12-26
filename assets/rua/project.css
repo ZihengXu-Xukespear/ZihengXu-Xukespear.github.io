@@ -57,6 +57,34 @@
 }
 
 .rua-page .theater { background: #07111a; border-radius: 5px; overflow: hidden; }
+/* The simulation's original 126 px speech strip occupies 7.875% of its 1600 px width.
+   Reserve any extra wrapping space below the picture so the controls stay still. */
+.rua-page .sim-screen { container-type: inline-size; width: 100%; }
+.rua-page .sim-captions {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  margin-top: -7.875%;
+  min-height: max(7.875cqw, 3.3em);
+  padding: .2em 2%;
+  background: #06121c;
+  color: white;
+  text-align: center;
+  text-wrap: balance;
+  font: 600 clamp(14px, 2cqw, 25px)/1.35 Arial, "Microsoft YaHei", sans-serif;
+  pointer-events: none;
+}
+.rua-page .sim-captions[hidden] { visibility: hidden; }
+.rua-page .sim-captions, .rua-page .sim-captions span { transition: none; }
+.rua-page .sim-captions [lang="en"] { font-size: .93em; color: #eff7ff; }
+@container (max-width: 550px) {
+  .rua-page .sim-captions { min-height: 4.55em; }
+}
+@container (max-width: 335px) {
+  .rua-page .sim-captions { min-height: 5.9em; }
+}
 .rua-page .theater .player { cursor: pointer; border-radius: 0; }
 .rua-page .transport:not([hidden]) { display: flex; align-items: center; gap: .65rem; min-height: 44px; padding: 0 .7rem; background: #101f2d; color: #dbe7f0; font: 14px/1.3 Arial,sans-serif; font-variant-numeric: tabular-nums; }
 .rua-page .transport button { cursor: pointer; white-space: nowrap; margin: 0; border: 0; font: inherit; background: none; color: #f5faff; min-height: 44px; padding: 0 .27rem; }
@@ -65,7 +93,10 @@
 .rua-page .transport input { flex: 1; width: 0; min-width: 28px; cursor: pointer; accent-color: #65e0d2; margin: 0; padding: 0; height: 38px; }
 .rua-page .transport :focus-visible { outline: 2px solid #78e0d3; outline-offset: -3px; }
 .rua-page .theater:fullscreen { display: flex; flex-direction: column; justify-content: center; border-radius: 0; }
-.rua-page .theater:fullscreen video { object-fit: contain; flex: 1; min-height: 0; }
+.rua-page .theater:fullscreen .sim-screen {
+  align-self: center;
+  width: min(100%, calc((100vh - 105px) * 16 / 9));
+}
 .rua-page .theater:fullscreen .transport { flex-shrink: 0; padding-bottom: env(safe-area-inset-bottom); }
 @media(max-width: 540px) {
   .rua-page .transport:not([hidden]) { gap: 6px; padding: 0 6px; font-size: 12px; }

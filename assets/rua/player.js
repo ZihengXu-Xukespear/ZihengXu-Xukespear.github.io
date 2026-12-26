@@ -5,7 +5,7 @@
   const links = Array.from(root.querySelectorAll('.runs a'));
   const fields = ['name', 'speech'];
   const cues = Array.from(root.querySelectorAll('.events button'));
-  const track = movie.querySelector('track');
+  const tracks = movie.querySelectorAll('track');
   let times = [];
   function update() {
     let current = -1;
@@ -40,7 +40,10 @@
       movie.pause();
       show(entry);
       movie.poster = entry.href.replace(/\.mp4$/, '.jpg');
-      track.src = entry.href.replace(/\.mp4$/, '.vtt');
+      tracks.forEach(track => {
+        const suffix = track.srclang === 'zh' ? '.zh.vtt?v=dual1' : '.vtt';
+        track.src = entry.href.replace(/\.mp4$/, suffix);
+      });
       movie.src = entry.href;
       movie.load();
     } else movie.currentTime = 0;
@@ -53,7 +56,7 @@
   movie.addEventListener('timeupdate', update);
   movie.addEventListener('loadedmetadata', update);
   show(links.find(link => link.hasAttribute('aria-current')));
-  // Keep playback controls below the burned-in speech captions, even when paused.
+  // Keep the controls below the bilingual caption area, even when paused.
   const theater = root.querySelector('.theater');
   const bar = theater.querySelector('.transport');
   const toggle = bar.querySelector('.toggle');
