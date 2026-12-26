@@ -1,12 +1,10 @@
 (() => {
   'use strict';
-  const root = document.querySelector('#demo');
+  const root = document.querySelector('#simulation');
   const movie = root.querySelector('video');
   const links = Array.from(root.querySelectorAll('.runs a'));
-  const fields = ['name', 'speech', 'outcome'];
+  const fields = ['name', 'speech'];
   const cues = Array.from(root.querySelectorAll('.events button'));
-  const direct = root.querySelector('.direct');
-  const captions = root.querySelector('.captions');
   const track = movie.querySelector('track');
   let times = [];
   function update() {
@@ -29,9 +27,7 @@
       if (link === entry) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
-    direct.href = entry.href;
-    captions.href = entry.href.replace(/\.mp4$/, '.vtt');
-    movie.setAttribute('aria-label', data.name + '. ' + data.outcome);
+    movie.setAttribute('aria-label', data.name + ' in simulation');
     update();
   }
   function play() {
@@ -44,7 +40,7 @@
       movie.pause();
       show(entry);
       movie.poster = entry.href.replace(/\.mp4$/, '.jpg');
-      track.src = captions.href;
+      track.src = entry.href.replace(/\.mp4$/, '.vtt');
       movie.src = entry.href;
       movie.load();
     } else movie.currentTime = 0;

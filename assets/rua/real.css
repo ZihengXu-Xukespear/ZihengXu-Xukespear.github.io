@@ -1,0 +1,179 @@
+.rua-page .real-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+  margin: 1rem 0 1.5rem;
+}
+
+.rua-page .real-run {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #d5e0e6;
+  border-radius: 7px;
+  background: #fff;
+}
+
+.rua-page .real-run h3 {
+  margin: 0;
+  padding: .65rem .75rem;
+  color: #18384f;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.rua-page .real-screen,
+.rua-page .real-picture {
+  background: #101f2d;
+}
+
+.rua-page .real-picture {
+  position: relative;
+}
+
+.rua-page .real-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.rua-page .real-overlay {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  width: 48px;
+  height: 48px;
+  padding: 0 0 0 3px;
+  border: 1px solid #ffffffb3;
+  border-radius: 50%;
+  background: #102a3bce;
+  color: #fff;
+  font: 19px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.rua-page .real-overlay:hover {
+  background: #096863ed;
+}
+
+.rua-page .real-captions {
+  min-height: 3.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: .35rem .55rem;
+  background: #101f2d;
+  color: #f4f8fb;
+  text-align: center;
+  white-space: pre-line;
+  font: 600 .93rem/1.35 Arial, "Microsoft YaHei", sans-serif;
+}
+
+.rua-page .real-captions[hidden],
+.rua-page .real-overlay[hidden] {
+  display: none;
+}
+
+.rua-page .real-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .3rem .7rem;
+  padding: .4rem .65rem;
+  color: #294054;
+  background: #f4f7f9;
+  font: 13px/1.35 Arial, "Microsoft YaHei", sans-serif;
+}
+
+.rua-page .real-transport {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: center;
+  gap: .4rem;
+  min-width: 0;
+}
+
+.rua-page .real-controls button,
+.rua-page .real-controls select {
+  min-height: 32px;
+  padding: .25rem .38rem;
+  border: 1px solid #c9d7df;
+  border-radius: 4px;
+  background: #fff;
+  color: #234256;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rua-page .real-controls button:hover,
+.rua-page .real-controls select:hover {
+  border-color: #096863;
+}
+
+.rua-page .real-controls .real-play {
+  color: #075e5a;
+  font-weight: 700;
+}
+
+.rua-page .real-seek {
+  flex: 1 1 35px;
+  min-width: 25px;
+  width: 0;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: #096863;
+}
+
+.rua-page .real-time {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: .9em;
+}
+
+.rua-page .real-language {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.rua-page .real-run figcaption {
+  display: block;
+  margin: 0;
+  padding: .6rem .75rem;
+  border-top: 1px solid #d5e0e6;
+  background: #fff;
+  color: #435464;
+  font-size: .88rem;
+  line-height: 1.45;
+}
+
+.rua-page .real-run :focus-visible {
+  outline: 2px solid #168d83;
+  outline-offset: 2px;
+}
+
+.rua-page .real-controls .real-jump {
+  color: #075e5a;
+  border-color: #adcac6;
+}
+.rua-page .real-controls .real-jump:hover {
+  background: #e6f4f1;
+}
+
+@media (max-width: 620px) {
+  .rua-page .real-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .8rem;
+  }
+}
