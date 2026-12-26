@@ -30,7 +30,7 @@
       <a href="#simulation">Simulation</a>
       <a href="#method">Method</a>
       <a href="#results">Evaluation</a>
-      <a href="../../assets/rua/architecture.pdf?v=flow1">Architecture PDF</a>
+      <a href="../../assets/rua/architecture.pdf?v=real2">Architecture PDF</a>
     </div>
   </header>
   <div class="project-abstract">
@@ -110,12 +110,12 @@
     <h2>Method</h2>
     <p>We study manipulation under spoken goal revisions. At each control step the arm has a physical state and a plan for the remaining task. A correction can invalidate the plan while the arm still supports the object. We therefore let speech onset interrupt progression through the plan, and require a separate decision before the controller can commit to a new motion.</p>
     <figure class="figure">
-      <a href="../../assets/rua/architecture.pdf?v=flow1" aria-label="Open the full-resolution architecture PDF">
-        <img src="../../assets/rua/architecture.png?v=flow1" width="2700" height="1500" loading="lazy" alt="Speech onset holds the arm and gripper references. The final transcript, camera views and task state constrain a new skill. The controller checks the active object and phase, then resumes toward the revised goal and verifies support before release.">
+      <a href="../../assets/rua/architecture.pdf?v=real2" aria-label="Open the full-resolution architecture PDF">
+        <img src="../../assets/rua/architecture.png?v=real2" width="2700" height="1500" loading="lazy" alt="FlowRUA combines speech, global and wrist views, and task state to revise motion. PiPER returns the blue cube to the table, moves the green block and places both objects in the tray.">
       </a>
-      <figcaption><strong>FlowRUA control architecture.</strong> A local interruption path holds the current joint and finger targets while the planner interprets the new instruction. The timeline shows how the controller changes the destination of a grasped block in simulation.</figcaption>
+      <figcaption><strong>FlowRUA control architecture.</strong> The controller holds the arm and gripper steady while the planner interprets a correction. The global and wrist views come from a separate camera check. The three frames below show the revised placement order in the PiPER demonstration. Times refer to the edited video with Mandarin voiceover.</figcaption>
     </figure>
-    <div class="rua-links"><a href="../../assets/rua/architecture.pdf?v=flow1">Vector PDF</a><a href="../../assets/rua/architecture.pptx?v=flow1" download>Editable PowerPoint</a></div>
+    <div class="rua-links"><a href="../../assets/rua/architecture.pdf?v=real2">Vector PDF</a><a href="../../assets/rua/architecture.pptx?v=real2" download>Editable PowerPoint</a></div>
 
     <h3>1. Concurrent perception and execution</h3>
     <p>The speech recognizer consumes audio in 20 ms frames while the motion controller advances independently. It emits three kinds of events. Onset signals that a new turn has begun. Partial transcripts supply provisional text for display. A final transcript supplies the instruction for planning. Speech activity alone triggers the pause, before the recognizer identifies any words.</p>
