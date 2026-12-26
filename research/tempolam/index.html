@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TempoLAM - Ziheng Xu</title>
-  <meta name="description" content="TempoLAM project page with real-robot and simulated rollouts, method architecture, and benchmark results.">
+  <meta name="description" content="TempoLAM helps robots sustain a subtask across action predictions and adapt movement timing to visual feedback during long-horizon manipulation.">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../../assets/main.css">
   <link rel="stylesheet" href="../../assets/custom.css">
@@ -30,7 +30,7 @@
   </header>
 
   <div class="project-abstract" id="overview" aria-label="Overview">
-    <p>A robot may need several action chunks to finish one step of a task. TempoLAM keeps that step’s intent stable across chunks and adjusts the next action to the pace observed in recent motion. The two signals condition a pretrained vision-language-action policy.</p>
+    <p>Placing a cup in a dishwasher can take several rounds of action prediction. The destination stays the same, but the timing of each movement depends on how far the cup has traveled. TempoLAM represents the current subtask with an event code that persists until the model detects a transition. In parallel, it estimates the pace of motion from timestamped images and recent control commands. A pretrained vision-language-action policy uses both signals to predict the next sequence of movements.</p>
   </div>
 
   <nav class="project-toc" aria-label="On this page">
