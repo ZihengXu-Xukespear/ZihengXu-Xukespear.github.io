@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="../../assets/custom.css">
   <link rel="stylesheet" href="../../assets/research.css">
   <link rel="stylesheet" href="../../assets/rua/project.css?v=3">
-  <link rel="stylesheet" href="../../assets/rua/real.css?v=4">
+  <link rel="stylesheet" href="../../assets/rua/real.css?v=crop1">
   <script src="../../assets/site.js" defer></script>
 </head>
 <body>
@@ -38,31 +38,40 @@
   <section class="project-section" id="demo" aria-labelledby="physical-title">
     <h2 id="physical-title">Real-robot demonstrations</h2>
     <div class="real-grid">
-      <figure class="real-run" data-interrupt="7.80">
+      <figure class="real-run">
         <h3>Clear the tray first</h3>
         <div class="real-screen">
-          <video class="real-video" aria-label="Clear the tray first" width="640" height="480" playsinline muted preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nofullscreen nodownload noremoteplayback" poster="../../assets/rua/pen.jpg" src="../../assets/rua/pen.mp4">
+          <video class="real-video" aria-label="Clear the tray first" width="576" height="456" playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nofullscreen nodownload noremoteplayback" poster="../../assets/rua/pen.jpg?v=crop1" src="../../assets/rua/pen.mp4?v=crop1">
             <track kind="captions" label="English" srclang="en" src="../../assets/rua/pen.en.vtt" default>
             <track kind="captions" label="中文" srclang="zh" src="../../assets/rua/pen.zh.vtt">
           </video>
-          <div class="real-captions" aria-hidden="true"></div>
+          <div class="real-captions" aria-live="off" translate="no"></div>
+          <button type="button" class="real-controls" aria-label="Play Clear the tray first">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="play-icon" d="M7 4.5v15l12-7.5z"/>
+              <path class="pause-icon" d="M5.5 5h4.6v14H5.5zM14 5h4.6v14H14z"/>
+            </svg>
+          </button>
         </div>
-        <div class="real-controls"></div>
         <figcaption>PiPER removes the pen before placing the green block in the tray.</figcaption>
       </figure>
-      <figure class="real-run" data-interrupt="11.333333">
-        <h3>Change the order of two objects</h3>
+      <figure class="real-run">
+        <h3>Green first, then blue</h3>
         <div class="real-screen">
-          <video class="real-video" aria-label="Change the order of two objects" width="640" height="480" playsinline muted preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nofullscreen nodownload noremoteplayback" poster="../../assets/rua/order.jpg" src="../../assets/rua/order.mp4">
+          <video class="real-video" aria-label="Green first, then blue" width="576" height="456" playsinline preload="metadata" disablepictureinpicture disableremoteplayback controlslist="nofullscreen nodownload noremoteplayback" poster="../../assets/rua/order.jpg?v=crop1" src="../../assets/rua/order.mp4?v=crop1">
             <track kind="captions" label="English" srclang="en" src="../../assets/rua/order.en.vtt" default>
             <track kind="captions" label="中文" srclang="zh" src="../../assets/rua/order.zh.vtt">
           </video>
-          <div class="real-captions" aria-hidden="true"></div>
+          <div class="real-captions" aria-live="off" translate="no"></div>
+          <button type="button" class="real-controls" aria-label="Play Green first, then blue">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path class="play-icon" d="M7 4.5v15l12-7.5z"/>
+              <path class="pause-icon" d="M5.5 5h4.6v14H5.5zM14 5h4.6v14H14z"/>
+            </svg>
+          </button>
         </div>
-        <div class="real-controls"></div>
-        <figcaption>PiPER places the green block first and the blue cube second. The video plays at 0.75× speed with normal-speed audio.</figcaption>
+        <figcaption>PiPER places the green block in the tray, then adds the blue cube.</figcaption>
       </figure>
-
     </div>
     <p class="small">These clips show the physical PiPER arm. Mandarin voiceovers added after filming illustrate the intended corrections. The simulation videos use time-stamped speech and control events from the runs.</p>
     <noscript><p>Enable JavaScript to play these clips with synchronized captions.</p></noscript>
@@ -164,6 +173,6 @@
   </footer>
 </main>
 <script src="../../assets/rua/player.js?v=3" defer></script>
-<script src="../../assets/rua/real.js?v=4" defer></script>
+<script src="../../assets/rua/real.js?v=crop1" defer></script>
 </body>
 </html>
