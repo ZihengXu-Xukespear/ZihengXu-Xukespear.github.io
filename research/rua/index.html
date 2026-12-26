@@ -87,7 +87,7 @@
         <figcaption>PiPER places the green block in the tray, then adds the blue cube.</figcaption>
       </figure>
     </div>
-    <p class="small">These clips show the physical PiPER arm. Mandarin voiceovers added after filming illustrate the intended corrections. The simulation videos use time-stamped speech and control events from the runs.</p>
+    <p class="small">Both FlowRUA runs use a physical PiPER arm. In each run, the arm completes the new request first, then returns to the original task.</p>
     <noscript><p>Enable JavaScript to play these clips with synchronized captions.</p></noscript>
   </section>
 
@@ -138,12 +138,12 @@
     <h2>Method</h2>
     <p>FlowRUA supports changes to a manipulation goal during execution. At each control step the arm has a physical state and a plan for the remaining task. A correction can invalidate the plan while the arm still supports the object. Speech onset therefore pauses the plan. The controller waits for a separate decision before committing to a new motion.</p>
     <figure class="figure">
-      <a href="../../assets/rua/architecture.pdf?v=real2" aria-label="Open the full-resolution architecture PDF">
-        <img src="../../assets/rua/architecture.png?v=real2" width="2700" height="1500" loading="lazy" alt="FlowRUA combines speech, global and wrist views, and task state to revise motion. PiPER returns the blue cube to the table, moves the green block and places both objects in the tray.">
+      <a href="../../assets/rua/architecture.pdf?v=piper3" aria-label="Open the full-resolution architecture PDF">
+        <img src="../../assets/rua/architecture.png?v=piper3" width="2700" height="1500" loading="lazy" alt="FlowRUA combines speech, global and wrist views, and task state to revise motion. PiPER returns the blue cube to the table, moves the green block and places both objects in the tray.">
       </a>
-      <figcaption><strong>FlowRUA control architecture.</strong> The controller holds the arm and gripper steady while the planner interprets a correction. The global and wrist views come from a separate camera check. The three frames below show the revised placement order in the PiPER demonstration. Times refer to the edited video with Mandarin voiceover.</figcaption>
+      <figcaption><strong>FlowRUA control architecture.</strong> The controller holds the arm and gripper steady while the planner interprets a correction. The global and wrist views come from a separate camera check. In the bottom row, PiPER sets down the blue cube, places the green block in the tray and then adds the cube.</figcaption>
     </figure>
-    <div class="rua-links"><a href="../../assets/rua/architecture.pdf?v=real2">Vector PDF</a><a href="../../assets/rua/architecture.pptx?v=real2" download>Editable PowerPoint</a></div>
+    <div class="rua-links"><a href="../../assets/rua/architecture.pdf?v=piper3">Vector PDF</a><a href="../../assets/rua/architecture.pptx?v=piper3" download>Editable PowerPoint</a></div>
 
     <h3>1. Concurrent perception and execution</h3>
     <p>The speech recognizer consumes audio in 20 ms frames while the motion controller advances independently. It emits three kinds of events. Onset signals that a new turn has begun. Partial transcripts supply provisional text for display. A final transcript supplies the instruction for planning. Speech activity alone triggers the pause, before the recognizer identifies any words.</p>
@@ -187,7 +187,6 @@
       </table>
     </div>
     <p class="small">Grip and release refer to the instant the planner replies. Travel is the median path length of the block between speech onset and that reply. A new goal counts as met only if the controller accepts the revision and completes the task. Both delayed rules missed the allowable phase for revision in these replays.</p>
-    <div class="rua-links"><a href="../../assets/rua/interruptions.csv" download>Interruption records</a><a href="../../assets/rua/outcomes.csv" download>Task outcomes</a><a href="../../assets/rua/trials.json">Trial records</a></div>
   </section>
   <footer class="credits">
     <p>FlowRUA uses the steering channel and release gate from <a href="https://github.com/DAGroup-PKU/PyRUA-Lean">PyRUA-Lean</a>. The simulation builds on the <a href="https://github.com/Dvidia-Inference/dvidia-training/blob/c9a72584b4f35c38ad2616894f56da719bba0182/docs/piper-contact-pilot.md">PiPER contact benchmark</a>.</p>
